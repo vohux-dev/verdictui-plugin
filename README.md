@@ -13,6 +13,7 @@
 **VerdictUI** replaces slow, lossy `screenshot -> wait -> click -> confirm` loops with **in-process SwiftUI layout instrumentation, virtual-clock settling, headless AppKit/SwiftUI runners, live macOS Accessibility + Apple Vision OCR driving, and isolated CDP headless browsers**—all returning machine-readable `PASS`/`FAIL` verdicts with cited evidence.
 
 - **Website & 15-Day Free Trial:** [https://vohux.com/verdictui](https://vohux.com/verdictui)
+- **Public Pricing (Polar.sh Subscriptions, 15-Day Free Trial):** Developer `$12/mo` or `$99/yr` (3 Macs + 24h CI leases) · Team `$39/mo` or `$349/yr` (5 seats / 15 Macs)
 - **Platform:** macOS 13+ (Apple Silicon & Intel Universal, Apple-notarized Developer ID `P6R899T379`)
 - **Zero-Friction Bootstrap:** On first MCP connection on macOS, `scripts/verdictui-mcp.sh` automatically downloads, SHA-256 verifies, and Apple-codesign-verifies the official notarized `verdictui` binary from `downloads.vohux.com` if not already installed.
 
@@ -75,7 +76,12 @@ verdictui plugin install --all
 
 ---
 
-## Licence Activation (15-Day Free Trial)
+## Pricing & Licence Activation (15-Day Free Trial)
+
+VerdictUI is licensed via **Polar.sh** (`vohux-inc`) with a **15-day free trial** on every plan:
+
+- **Developer:** `$12/month` or `$99/year` — up to 3 Macs + ephemeral 24-hour CI runner leases (`verdictui licence activate --ci`).
+- **Team:** `$39/month` or `$349/year` — 5 seats / up to 15 Macs + ephemeral 24-hour CI runner leases.
 
 Start a 15-day free trial or subscribe at **[https://vohux.com/verdictui](https://vohux.com/verdictui)**, then activate once per Mac:
 
