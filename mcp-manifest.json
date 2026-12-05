@@ -1,0 +1,36 @@
+{
+  "$schema": "https://mcp-manifest.dev/schema/v0.1.json",
+  "version": "0.1",
+  "server": {
+    "name": "verdictui",
+    "displayName": "VerdictUI",
+    "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools).",
+    "version": "1.4.0",
+    "homepage": "https://vohux.com/verdictui",
+    "license": "Proprietary"
+  },
+  "install": [
+    {
+      "method": "binary",
+      "command": "verdictui",
+      "args": [
+        "mcp"
+      ],
+      "platforms": [
+        "darwin"
+      ],
+      "priority": 0
+    },
+    {
+      "method": "npm",
+      "package": "github:vohux-dev/verdictui-plugin",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:vohux-dev/verdictui-plugin"
+      ],
+      "priority": 1
+    }
+  ],
+  "transport": "stdio"
+}

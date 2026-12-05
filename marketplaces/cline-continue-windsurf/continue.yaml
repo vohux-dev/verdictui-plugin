@@ -1,0 +1,7 @@
+name: VerdictUI MCP
+version: 1.4.0
+schema: v1
+mcpServers:
+  - name: verdictui
+    command: verdictui
+    args: ["mcp"]

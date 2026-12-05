@@ -1,0 +1,42 @@
+{
+  "name": "@vohux/verdictui-mcp",
+  "version": "1.4.0",
+  "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools).",
+  "mcpName": "com.vohux/verdictui",
+  "type": "module",
+  "bin": {
+    "verdictui-mcp": "./scripts/cli.js"
+  },
+  "files": [
+    "scripts/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "keywords": [
+    "verdictui",
+    "swiftui",
+    "appkit",
+    "macos",
+    "ui-verification",
+    "accessibility",
+    "browser",
+    "mcp"
+  ],
+  "author": {
+    "name": "Vohux Inc.",
+    "email": "support@vohux.com",
+    "url": "https://vohux.com"
+  },
+  "license": "SEE LICENSE IN https://vohux.com/terms",
+  "homepage": "https://vohux.com/verdictui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vohux-dev/verdictui-plugin.git"
+  }
+}

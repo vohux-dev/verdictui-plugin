@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "verdictui": {
+      "type": "stdio",
+      "command": "verdictui",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

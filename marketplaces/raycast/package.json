@@ -1,0 +1,23 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "verdictui",
+  "title": "VerdictUI",
+  "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools).",
+  "icon": "icon.png",
+  "author": "vohux",
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "license": "Proprietary",
+  "platforms": [
+    "macOS"
+  ],
+  "mcp": {
+    "command": "verdictui",
+    "args": [
+      "mcp"
+    ]
+  },
+  "commands": []
+}
