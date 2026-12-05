@@ -1,0 +1,41 @@
+{
+  "name": "@vohux/verdictui-mcp",
+  "version": "1.4.0",
+  "description": "Deterministic UI verification and act-and-observe for SwiftUI, AppKit, macOS, and web (30 tools).",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://vohux.com/verdictui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vohux-dev/verdictui-plugin.git"
+  },
+  "os": [
+    "darwin"
+  ],
+  "mcpName": "com.vohux/verdictui",
+  "bin": {
+    "verdictui-mcp": "./scripts/verdictui-mcp.mjs"
+  },
+  "files": [
+    "scripts/",
+    "skills/",
+    "rules/",
+    "assets/",
+    "plugin.json",
+    "mcp.json",
+    "mcp_config.json",
+    "server.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "verdictui",
+    "swiftui",
+    "appkit",
+    "macos",
+    "ui-verification",
+    "browser"
+  ]
+}

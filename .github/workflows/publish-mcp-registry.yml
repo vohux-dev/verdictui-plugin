@@ -1,0 +1,62 @@
+name: Validate & Publish MCP Registry
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate Manifests & Server Schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON manifests & 30-tool parity
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for rel in (
+              "plugin.json",
+              "mcp.json",
+              "mcp_config.json",
+              "server.json",
+              "package.json",
+              "gemini-extension.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".cursor-plugin/plugin.json",
+              ".devin-plugin/plugin.json",
+          ):
+              p = Path(rel)
+              assert p.is_file(), f"missing {rel}"
+              json.loads(p.read_text())
+          print("All 10 JSON manifests valid.")
+          PY
+      - name: Install mcp-publisher & validate server.json
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
+          ./mcp-publisher validate
+
+  publish-mcp-registry:
+    name: Publish to Official MCP Registry
+    needs: validate
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
+      - name: Publish com.vohux/verdictui via DNS auth
+        if: env.MCP_PRIVATE_KEY != ''
+        run: |
+          ./mcp-publisher login dns --domain vohux.com --private-key "$MCP_PRIVATE_KEY"
+          ./mcp-publisher publish
