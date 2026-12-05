@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "verdictui": {
+      "command": "verdictui",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

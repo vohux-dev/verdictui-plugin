@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "verdictui": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:vohux-dev/verdictui-plugin"
+      ]
+    }
+  }
+}

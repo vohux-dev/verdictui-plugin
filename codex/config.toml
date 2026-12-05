@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml
+[mcp_servers.verdictui]
+command = "verdictui"
+args = ["mcp"]

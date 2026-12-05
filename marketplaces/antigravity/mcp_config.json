@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "verdictui": {
+      "command": "./scripts/verdictui-mcp.sh",
+      "args": []
+    }
+  }
+}

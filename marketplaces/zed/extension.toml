@@ -1,0 +1,10 @@
+id = "verdictui"
+name = "VerdictUI MCP"
+description = "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools)."
+version = "1.4.0"
+schema_version = 1
+authors = ["Vohux Inc. <support@vohux.com>"]
+repository = "https://github.com/vohux-dev/verdictui-plugin"
+
+[context_servers.verdictui-mcp]
+name = "VerdictUI"

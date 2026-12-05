@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "plugin": "verdictui",
+  "displayName": "VerdictUI",
+  "bundleId": "com.vohux.verdictui",
+  "version": "1.4.0",
+  "executionModel": "remote-mac-runner-bridge",
+  "localObserverCommand": [
+    "verdictui",
+    "check",
+    "--pretty"
+  ],
+  "mcpCommand": [
+    "verdictui",
+    "mcp"
+  ],
+  "readOnlyTools": [
+    "actions",
+    "baseline_diff",
+    "focus",
+    "judge_appkit",
+    "judge_web",
+    "list_scenarios",
+    "live_capture",
+    "live_inspect",
+    "live_query",
+    "live_verify",
+    "live_vision_inspect",
+    "render",
+    "sweep",
+    "verify",
+    "visualize",
+    "web_capture",
+    "web_list",
+    "web_render",
+    "web_verify"
+  ]
+}

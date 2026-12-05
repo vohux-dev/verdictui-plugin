@@ -1,0 +1,10 @@
+{
+  "name": "vohux-cursor-marketplace",
+  "plugins": [
+    {
+      "name": "verdictui",
+      "source": ".",
+      "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools)."
+    }
+  ]
+}

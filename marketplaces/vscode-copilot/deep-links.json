@@ -1,0 +1,6 @@
+{
+  "vscodeGallery": "vscode:mcp/by-name/com.vohux/verdictui",
+  "vscode": "vscode:mcp/install?%7B%22name%22%3A%22verdictui%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22verdictui%22%2C%22args%22%3A%5B%22mcp%22%5D%7D",
+  "vscodeInsiders": "vscode-insiders:mcp/install?%7B%22name%22%3A%22verdictui%22%2C%22type%22%3A%22stdio%22%2C%22command%22%3A%22verdictui%22%2C%22args%22%3A%5B%22mcp%22%5D%7D",
+  "cursor": "cursor://anysphere.cursor-deeplink/mcp/install?name=verdictui&config=%7B%22command%22%3A%22verdictui%22%2C%22args%22%3A%5B%22mcp%22%5D%7D"
+}
