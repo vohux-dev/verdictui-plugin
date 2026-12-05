@@ -3,7 +3,7 @@
   "name": "com.vohux/verdictui",
   "title": "VerdictUI",
   "description": "Deterministic UI verification and act-and-observe for SwiftUI, AppKit, macOS, and web (30 tools).",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "websiteUrl": "https://vohux.com/verdictui",
   "repository": {
     "url": "https://github.com/vohux-dev/verdictui-plugin",
@@ -26,6 +26,12 @@
           "format": "string"
         }
       ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/vohux-dev/verdictui-plugin/main/assets/icon.png",
+      "mimeType": "image/png"
     }
   ]
 }
