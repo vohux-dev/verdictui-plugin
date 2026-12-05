@@ -4,6 +4,12 @@
   <img src="assets/icon-400.png" width="128" height="128" alt="VerdictUI Icon" />
 </p>
 
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/vohux-dev/verdictui-plugin">
+    <img width="380" height="200" src="https://glama.ai/mcp/servers/vohux-dev/verdictui-plugin/badges/score.svg" alt="VerdictUI MCP server" />
+  </a>
+</p>
+
 **VerdictUI** replaces slow, lossy `screenshot -> wait -> click -> confirm` loops with **in-process SwiftUI layout instrumentation, virtual-clock settling, headless AppKit/SwiftUI runners, live macOS Accessibility + Apple Vision OCR driving, and isolated CDP headless browsers**—all returning machine-readable `PASS`/`FAIL` verdicts with cited evidence.
 
 - **Website & 15-Day Free Trial:** [https://vohux.com/verdictui](https://vohux.com/verdictui)
@@ -122,6 +128,12 @@ VerdictUI serves **30 deterministic MCP tools** across four verification surface
 - `web_capture` — Capture viewport or element PNG screenshots, inspect `<canvas>` blankness, and run `PixelDiff` comparisons.
 - `web_handoff` — Hand off CAPTCHA, Turnstile, Passkey/WebAuthn, or SSO gates to a visible window (or loopback CDP port) and resume headless operation once met.
 - `web_close` — Close an owned browser session and release its profile lock.
+
+---
+
+## Glama MCP Server Listing
+
+Browse VerdictUI's 30 tools, inspect schemas, check its quality score, or test the server online via [MCP Inspector](https://glama.ai/mcp/inspector) on our **[Glama MCP Server Listing](https://glama.ai/mcp/servers/vohux-dev/verdictui-plugin)**.
 
 ---
 
