@@ -5,6 +5,15 @@
 </p>
 
 <p align="center">
+  <a href="https://vohux.com/verdictui">
+    <img src="https://img.shields.io/badge/Verified_by-VerdictUI-C9A84C?style=flat-square" alt="Verified by VerdictUI" />
+  </a>
+  <a href="https://github.com/vohux-dev/verdictui-action">
+    <img src="https://img.shields.io/badge/GitHub_Action-vohux--dev%2Fverdictui--action%40v1-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="VerdictUI GitHub Action" />
+  </a>
+</p>
+
+<p align="center">
   <a href="https://glama.ai/mcp/servers/vohux-dev/verdictui-plugin">
     <img width="380" height="200" src="https://glama.ai/mcp/servers/vohux-dev/verdictui-plugin/badges/score.svg" alt="VerdictUI MCP server" />
   </a>
@@ -76,11 +85,44 @@ verdictui plugin install --all
 
 ---
 
+## GitHub Actions CI (`vohux-dev/verdictui-action@v1`)
+
+Gate every pull request on deterministic SwiftUI, AppKit, Live macOS AX, and Web UI verification with **[`vohux-dev/verdictui-action`](https://github.com/vohux-dev/verdictui-action)** — zero pixel flake, automatic Universal macOS CLI tool-caching, ephemeral 24-hour CI leases (never consuming developer Mac slots), and rich `$GITHUB_STEP_SUMMARY` reports:
+
+```yaml
+name: UI Verification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verdictui:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify UI with VerdictUI
+        uses: vohux-dev/verdictui-action@v1
+        with:
+          licence-key: ${{ secrets.VERDICTUI_LICENSE_KEY }}
+          args: check
+```
+
+Add the **Verified by VerdictUI** badge to your repository's `README.md`:
+
+```markdown
+[![Verified by VerdictUI](https://img.shields.io/badge/Verified_by-VerdictUI-C9A84C?style=flat-square)](https://vohux.com/verdictui)
+```
+
+---
+
 ## Pricing & Licence Activation (15-Day Free Trial)
 
 VerdictUI is licensed via **Polar.sh** (`vohux-inc`) with a **15-day free trial** on every plan:
 
-- **Developer:** `$12/month` or `$99/year` — up to 3 Macs + ephemeral 24-hour CI runner leases (`verdictui licence activate --ci`).
+- **Developer:** `$12/month` or `$99/year` — up to 3 Macs + ephemeral 24-hour CI runner leases (`verdictui licence activate`).
 - **Team:** `$39/month` or `$349/year` — 5 seats / up to 15 Macs + ephemeral 24-hour CI runner leases.
 
 Start a 15-day free trial or subscribe at **[https://vohux.com/verdictui](https://vohux.com/verdictui)**, then activate once per Mac:
