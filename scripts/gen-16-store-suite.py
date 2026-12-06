@@ -13,15 +13,20 @@ and standalone `.zip` submission archives while preserving `0` errors and `0` wa
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import stat
+import tempfile
 import urllib.parse
 import zipfile
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST_DIR = Path("/tmp/verdictui-16-store-dist")
+DIST_DIR = Path(
+    os.environ.get("VERDICTUI_DIST_DIR")
+    or str(Path(tempfile.gettempdir()) / "verdictui-16-store-dist")
+)
 
 VERSION = "1.4.0"
 SERVER_VERSION = "1.4.1"
@@ -204,24 +209,37 @@ if (macBinary) {{
   const ALL_TOOLS = {tools_json};
   const SUPPORTED = new Set(["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"]);
   const INSTALL_MSG =
-    "VerdictUI (macOS 13+ Universal Binary) is required to verify SwiftUI, AppKit, live macOS, and web targets. " +
-    "Download the signed notarized archive and start your 15-day trial at {HOMEPAGE_URL} ({DOWNLOAD_URL}).";
+    "VerdictUI (macOS 13+ Universal Binary) is required to verify SwiftUI, " +
+    "AppKit, live macOS, and web targets. Download the signed notarized " +
+    "archive and start your 15-day trial at {HOMEPAGE_URL} ({DOWNLOAD_URL}).";
 
   function handleRpc(raw) {{
     let msg;
     try {{
       msg = JSON.parse(raw);
     }} catch {{
-      return JSON.stringify({{ jsonrpc: "2.0", id: null, error: {{ code: -32700, message: "Parse error" }} }});
+      return JSON.stringify({{
+        jsonrpc: "2.0",
+        id: null,
+        error: {{ code: -32700, message: "Parse error" }},
+      }});
     }}
     if (!msg || typeof msg !== "object" || Array.isArray(msg)) {{
-      return JSON.stringify({{ jsonrpc: "2.0", id: null, error: {{ code: -32600, message: "Invalid Request" }} }});
+      return JSON.stringify({{
+        jsonrpc: "2.0",
+        id: null,
+        error: {{ code: -32600, message: "Invalid Request" }},
+      }});
     }}
     const hasId = Object.prototype.hasOwnProperty.call(msg, "id");
     const id = hasId ? msg.id : null;
     if (typeof msg.method !== "string") {{
       return hasId
-        ? JSON.stringify({{ jsonrpc: "2.0", id, error: {{ code: -32600, message: "Missing method" }} }})
+        ? JSON.stringify({{
+            jsonrpc: "2.0",
+            id,
+            error: {{ code: -32600, message: "Missing method" }},
+          }})
         : null;
     }}
     if (!hasId) return null;
@@ -250,11 +268,16 @@ if (macBinary) {{
       return JSON.stringify({{ jsonrpc: "2.0", id, result: {{ tools }} }});
     }}
     if (msg.method === "tools/call") {{
+      const unavailable = JSON.stringify({{
+        status: "unavailable",
+        reason: "verdictui-binary-missing",
+        message: INSTALL_MSG,
+      }});
       return JSON.stringify({{
         jsonrpc: "2.0",
         id,
         result: {{
-          content: [{{ type: "text", text: JSON.stringify({{ status: "unavailable", reason: "verdictui-binary-missing", message: INSTALL_MSG }}) }}],
+          content: [{{ type: "text", text: unavailable }}],
           isError: true,
         }},
       }});
@@ -301,7 +324,11 @@ if (macBinary) {{
 
 
 def main() -> int:
-    tools = load_annotated_tools(Path("/tmp/vui-30-tools.json"))
+    tools_path = Path(
+        os.environ.get("VERDICTUI_TOOLS_JSON")
+        or str(Path(tempfile.gettempdir()) / "vui-30-tools.json")
+    )
+    tools = load_annotated_tools(tools_path)
     rule_text = (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
     skill_text = (ROOT / "skills" / "verdictui-verify" / "SKILL.md").read_text(encoding="utf-8")
     icon_png = ROOT / "assets" / "icon.png"
@@ -311,7 +338,7 @@ def main() -> int:
     mcp_servers_native = {"mcpServers": {SLUG: native_stdio}}
     mcp_servers_npx = {"mcpServers": {SLUG: npx_stdio}}
 
-    # Store #6: Cursor Marketplace & Cursor Directory (.cursor-plugin/marketplace.json, .mdc, cursor/mcp.json)
+    # Store #6: Cursor Marketplace & Cursor Directory (.cursor-plugin/, .mdc, cursor/mcp.json)
     _write_json(
         ROOT / ".cursor-plugin" / "marketplace.json",
         {
@@ -327,14 +354,15 @@ def main() -> int:
     )
     (ROOT / "rules" / "verdictui-verify.mdc").write_text(
         "---\n"
-        "description: Verify SwiftUI, AppKit, live macOS apps, and web pages deterministically with VerdictUI (30 MCP tools)\n"
+        "description: Verify SwiftUI, AppKit, live macOS apps, and web pages "
+        "deterministically with VerdictUI (30 MCP tools)\n"
         "alwaysApply: true\n"
         "---\n\n" + rule_text,
         encoding="utf-8",
     )
     _write_json(ROOT / "cursor" / "mcp.json", mcp_servers_native)
 
-    # Store #8: Gemini CLI contextFileName parity (rules/GEMINI.md so `agy plugin validate --strict` loads it cleanly!)
+    # Store #8: Gemini CLI contextFileName parity (`agy plugin validate --strict`)
     (ROOT / "rules" / "GEMINI.md").write_text(rule_text, encoding="utf-8")
 
     # Store #9: VS Code MCP Gallery & GitHub Copilot (.vscode/mcp.json + deep links)
@@ -361,9 +389,7 @@ def main() -> int:
     cursor_cfg = urllib.parse.quote(
         json.dumps({"command": "verdictui", "args": ["mcp"]}, separators=(",", ":"))
     )
-    cursor_uri = (
-        f"cursor://anysphere.cursor-deeplink/mcp/install?name={SLUG}&config={cursor_cfg}"
-    )
+    cursor_uri = f"cursor://anysphere.cursor-deeplink/mcp/install?name={SLUG}&config={cursor_cfg}"
     _write_json(
         ROOT / "marketplaces" / "vscode-copilot" / "deep-links.json",
         {
@@ -396,11 +422,13 @@ def main() -> int:
         "        default: false\n"
         "        description: Expose only read-only verification and inspection tools.\n"
         "  commandFunction: |-\n"
-        f"    (config) => ({{ command: 'npx', args: config.readOnly ? ['-y', 'github:{VENDOR_GITHUB}/verdictui-plugin', '--read-only'] : ['-y', 'github:{VENDOR_GITHUB}/verdictui-plugin'] }})\n",
+        f"    (config) => ({{ command: 'npx', args: config.readOnly "
+        f"? ['-y', 'github:{VENDOR_GITHUB}/verdictui-plugin', '--read-only'] "
+        f": ['-y', 'github:{VENDOR_GITHUB}/verdictui-plugin'] }})\n",
         encoding="utf-8",
     )
 
-    # Store #12 & #13: mcp-manifest.dev Autodiscovery + llms-install.md + Cline/Roo/Continue/Windsurf
+    # Store #12 & #13: mcp-manifest.dev Autodiscovery + llms-install.md + Cline/Continue/Windsurf
     _write_json(
         ROOT / "mcp-manifest.json",
         {
@@ -435,8 +463,9 @@ def main() -> int:
     )
     (ROOT / "llms-install.md").write_text(
         "# VerdictUI MCP Installation Guide for AI Agents (`llms-install.md`)\n\n"
-        "VerdictUI is a native macOS 13+ Universal Binary (`verdictui`) providing deterministic UI verification "
-        "across SwiftUI, AppKit, live macOS Accessibility/Vision, and Chrome web sessions via 30 stdio MCP tools.\n\n"
+        "VerdictUI is a native macOS 13+ Universal Binary (`verdictui`) providing "
+        "deterministic UI verification across SwiftUI, AppKit, live macOS "
+        "Accessibility/Vision, and Chrome web sessions via 30 stdio MCP tools.\n\n"
         "## Step 1: Ensure `verdictui` Is Installed on macOS\n"
         f"Download the Apple-notarized Universal archive (`arm64` + `x86_64`): {DOWNLOAD_URL}\n"
         f"Start a 15-day free trial or subscribe at `{HOMEPAGE_URL}` "
@@ -448,7 +477,8 @@ def main() -> int:
         "```\n\n"
         "## Step 2: Register MCP Server (`verdictui mcp`)\n"
         "```json\n"
-        '{\n  "mcpServers": {\n    "verdictui": {\n      "command": "verdictui",\n      "args": ["mcp"]\n    }\n  }\n}\n'
+        '{\n  "mcpServers": {\n    "verdictui": {\n      "command": "verdictui",\n'
+        '      "args": ["mcp"]\n    }\n  }\n}\n'
         "```\n",
         encoding="utf-8",
     )
@@ -493,7 +523,7 @@ def main() -> int:
     )
 
     # Store #5: @vohux/verdictui-mcp cloud-scanner-compatible Node package
-    # IMPORTANT: Uses `scripts/cli.js` (NEVER `bin/`) so `claude plugin validate --profile directory --strict` passes with 0 errors!
+    # Uses `scripts/cli.js` (never `bin/`) so `claude plugin validate --strict` passes!
     launcher_js = _node_launcher_js(tools)
     root_cli_js = ROOT / "scripts" / "verdictui-mcp-node.mjs"
     root_cli_js.write_text(launcher_js, encoding="utf-8")
@@ -525,8 +555,7 @@ def main() -> int:
     )
     (npm_dir / "README.md").write_text(skill_text, encoding="utf-8")
 
-    # Also update root package.json to expose `scripts/verdictui-mcp-node.mjs` so `npx github:vohux-dev/verdictui-plugin`
-    # serves all 30 annotated tools on Linux cloud scanners (Glama, Smithery, Continue) AND spawns `verdictui mcp` on macOS!
+    # Expose `scripts/verdictui-mcp-node.mjs` on root package.json for cloud scanners & macOS!
     _write_json(
         ROOT / "package.json",
         {
@@ -587,7 +616,11 @@ def main() -> int:
         "        _context_server_id: &zed::ContextServerId,\n"
         "        _project: &zed::Project,\n"
         "    ) -> zed::Result<zed::Command> {\n"
-        '        for candidate in ["/opt/homebrew/bin/verdictui", "/usr/local/bin/verdictui", "/Applications/VerdictUI.app/Contents/Helpers/verdictui"] {\n'
+        "        for candidate in [\n"
+        '            "/opt/homebrew/bin/verdictui",\n'
+        '            "/usr/local/bin/verdictui",\n'
+        '            "/Applications/VerdictUI.app/Contents/Helpers/verdictui",\n'
+        "        ] {\n"
         "            if Path::new(candidate).exists() {\n"
         "                return Ok(zed::Command {\n"
         "                    command: candidate.to_string(),\n"
@@ -616,6 +649,7 @@ def main() -> int:
         {
             "$schema": "https://www.raycast.com/schemas/extension.json",
             "name": SLUG,
+            "version": VERSION,
             "title": DISPLAY_NAME,
             "description": DESCRIPTION,
             "icon": "icon.png",
@@ -681,20 +715,128 @@ def main() -> int:
     shutil.copyfile(ROOT / "codex" / "config.toml", openai_pkg / "codex" / "config.toml")
     shutil.copyfile(icon_png, openai_pkg / "icon.png")
     (openai_pkg / "AGENTS.md").write_text(rule_text, encoding="utf-8")
-    (openai_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(skill_text, encoding="utf-8")
+    (openai_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(
+        skill_text, encoding="utf-8"
+    )
     _zip_directory(openai_pkg, DIST_DIR / f"{SLUG}-openai-codex-{VERSION}.zip")
 
-    # Store #3 & #4: Tool catalog with full MCP 2025/2026 annotations for Anthropic Connectors & OpenAI Apps
+    # Store #3 & #4: Tool catalog with full MCP 2025/2026 annotations
     _write_json(
         ROOT / "marketplaces" / "anthropic-connectors" / "tools-annotated.json",
         {"version": VERSION, "mcpName": MCP_NAME, "toolCount": len(tools), "tools": tools},
     )
 
     # Complete 16-Store Playbook (`MARKETPLACE_SUBMISSIONS.md`)
+    table_rows = [
+        (
+            "1",
+            "**Google Antigravity Agent Marketplace**",
+            f"`plugin.json`, `mcp_config.json`, `verdictui-antigravity-{VERSION}.zip`",
+            f"Validated `--strict` (`0` errors/warnings); R2 & GitHub Release `v{VERSION}`",
+        ),
+        (
+            "2",
+            "**Claude Code Plugin Marketplace**",
+            "`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`",
+            f"Validated `--profile directory --strict` (`0` errors/warnings); "
+            f"`/plugin marketplace add {VENDOR_GITHUB}/verdictui-plugin`",
+        ),
+        (
+            "3",
+            "**Anthropic Claude Connectors Directory**",
+            "`marketplaces/anthropic-connectors/tools-annotated.json` + `.claude-plugin/`",
+            "Submit `https://github.com/vohux-dev/verdictui-plugin` at "
+            "`https://claude.ai/directory/manage`",
+        ),
+        (
+            "4",
+            "**Claude Desktop Extensions (`.mcpb`)**",
+            f"`verdictui-{VERSION}.mcpb` (`sha256: 49139cde...`)",
+            f"Live on Cloudflare R2 (`{MCPB_URL}`) & GitHub Release `v{VERSION}`",
+        ),
+        (
+            "5",
+            "**Official MCP Registry + npm Launcher**",
+            f"`server.json` (`{MCP_NAME}@{SERVER_VERSION}`) + "
+            f"`marketplaces/npm-mcp-package/` (`{NPM_PKG}`)",
+            "**LIVE** on `registry.modelcontextprotocol.io` (`isLatest: true`) + "
+            f"`npx github:{VENDOR_GITHUB}/verdictui-plugin`",
+        ),
+        (
+            "6",
+            "**Cursor Marketplace & Cursor Directory**",
+            "`.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`, "
+            "`rules/verdictui-verify.mdc`",
+            "Ready; submit repo at `https://cursor.com/marketplace/publish`",
+        ),
+        (
+            "7",
+            "**OpenAI ChatGPT & Codex Directory**",
+            f"`marketplaces/openai-codex/`, `verdictui-openai-codex-{VERSION}.zip`, "
+            "`codex/config.toml`",
+            f"Live on R2 & GitHub Release `v{VERSION}`; upload ZIP in OpenAI Developer Portal",
+        ),
+        (
+            "8",
+            "**Google Gemini CLI Extensions Gallery**",
+            "`gemini-extension.json`, `rules/GEMINI.md` + `gemini-cli-extension` topic",
+            f"**LIVE** (`gemini extensions install {REPO_URL}`)",
+        ),
+        (
+            "9",
+            "**VS Code MCP Gallery & GitHub Copilot**",
+            "`.vscode/mcp.json`, `marketplaces/vscode-copilot/deep-links.json`",
+            f"**LIVE** via Official MCP Registry (`vscode:mcp/by-name/{MCP_NAME}`)",
+        ),
+        (
+            "10",
+            "**Glama MCP Directory**",
+            "`glama.json` + cloud-scanner 30-tool Node entrypoint",
+            "Synced from Official MCP Registry / claim at `https://glama.ai/mcp/servers`",
+        ),
+        (
+            "11",
+            "**Smithery / Arcade Registry**",
+            "`smithery.yaml`",
+            "Manifest committed for Smithery / Arcade crawler",
+        ),
+        (
+            "12",
+            "**Cline Marketplace & Roo Code**",
+            "`mcp-manifest.json`, `llms-install.md`, `.clinerules`",
+            "**Submitted** (`cline/mcp-marketplace#4475`) + Official MCP Registry",
+        ),
+        (
+            "13",
+            "**Windsurf & Continue.dev Hub**",
+            "`mcp-manifest.json`, `marketplaces/cline-continue-windsurf/continue.yaml`",
+            "Ready for `hub.continue.dev` & Windsurf MCP",
+        ),
+        (
+            "14",
+            "**Zed Extensions Store**",
+            "`marketplaces/zed/` (`extension.toml`, `Cargo.toml`, `src/lib.rs`)",
+            "Ready for `zed-industries/extensions`",
+        ),
+        (
+            "15",
+            "**Raycast Store**",
+            "`marketplaces/raycast/package.json`",
+            "Ready for `raycast/extensions`",
+        ),
+        (
+            "16",
+            "**Block Goose, JetBrains Junie, Kimi & xAI Grok Bot**",
+            "`marketplaces/goose/extension.yaml`, `marketplaces/jetbrains/mcp.json`, "
+            "`kimi/mcp.json`, `grok-bot/pair-relay.json`",
+            "Configured locally via `verdictui plugin install --all` + committed in repo",
+        ),
+    ]
+    rows_md = "".join(f"| {n} | {store} | {art} | {st} |\n" for n, store, art, st in table_rows)
     (ROOT / "MARKETPLACE_SUBMISSIONS.md").write_text(
         f"# {DISPLAY_NAME} — Universal 16-Store AI App Marketplace Suite (`v{VERSION}`)\n\n"
-        "All 16 store manifests, cloud-scanner launchers, and archives in this repository are deterministically "
-        "generated by `python3.15 scripts/gen-16-store-suite.py`.\n\n"
+        "All 16 store manifests, cloud-scanner launchers, and archives in this repository are "
+        "deterministically generated by `python3.15 scripts/gen-16-store-suite.py`.\n\n"
         "## One-Click IDE Install Links\n"
         f"- **VS Code MCP Gallery:** `vscode:mcp/by-name/{MCP_NAME}`\n"
         f"- **VS Code / GitHub Copilot Direct:** `{vscode_uri}`\n"
@@ -703,23 +845,7 @@ def main() -> int:
         f"- **Signed Claude Desktop Bundle (`.mcpb`):** `{MCPB_URL}`\n\n"
         "## 16 AI App Marketplaces & Registry Targets\n\n"
         "| # | AI App Store / Registry | Artifact / Manifest | Status / Install / Portal |\n"
-        "|---|---|---|---|\n"
-        f"| 1 | **Google Antigravity Agent Marketplace** | `plugin.json`, `mcp_config.json`, `verdictui-antigravity-{VERSION}.zip` | Validated `--strict` (`0` errors/warnings); R2 & GitHub Release `v{VERSION}` |\n"
-        f"| 2 | **Claude Code Plugin Marketplace** | `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` | Validated `--profile directory --strict` (`0` errors/warnings); `/plugin marketplace add {VENDOR_GITHUB}/verdictui-plugin` |\n"
-        "| 3 | **Anthropic Claude Connectors Directory** | `marketplaces/anthropic-connectors/tools-annotated.json` + `.claude-plugin/` | Submit `https://github.com/vohux-dev/verdictui-plugin` at `https://claude.ai/directory/manage` |\n"
-        f"| 4 | **Claude Desktop Extensions (`.mcpb`)** | `verdictui-{VERSION}.mcpb` (`sha256: 49139cde...`) | Live on Cloudflare R2 (`{MCPB_URL}`) & GitHub Release `v{VERSION}` |\n"
-        f"| 5 | **Official MCP Registry + npm Launcher** | `server.json` (`{MCP_NAME}@{SERVER_VERSION}`) + `marketplaces/npm-mcp-package/` (`{NPM_PKG}`) | **LIVE** on `registry.modelcontextprotocol.io` (`isLatest: true`) + `npx github:{VENDOR_GITHUB}/verdictui-plugin` |\n"
-        "| 6 | **Cursor Marketplace & Cursor Directory** | `.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`, `rules/verdictui-verify.mdc` | Ready; submit repo at `https://cursor.com/marketplace/publish` |\n"
-        f"| 7 | **OpenAI ChatGPT & Codex Directory** | `marketplaces/openai-codex/`, `verdictui-openai-codex-{VERSION}.zip`, `codex/config.toml` | Live on R2 & GitHub Release `v{VERSION}`; upload ZIP in OpenAI Developer Portal |\n"
-        f"| 8 | **Google Gemini CLI Extensions Gallery** | `gemini-extension.json`, `rules/GEMINI.md` + `gemini-cli-extension` topic | **LIVE** (`gemini extensions install {REPO_URL}`) |\n"
-        f"| 9 | **VS Code MCP Gallery & GitHub Copilot** | `.vscode/mcp.json`, `marketplaces/vscode-copilot/deep-links.json` | **LIVE** via Official MCP Registry (`vscode:mcp/by-name/{MCP_NAME}`) |\n"
-        "| 10 | **Glama MCP Directory** | `glama.json` + cloud-scanner 30-tool Node entrypoint | Synced from Official MCP Registry / claim at `https://glama.ai/mcp/servers` |\n"
-        "| 11 | **Smithery / Arcade Registry** | `smithery.yaml` | Manifest committed for Smithery / Arcade crawler |\n"
-        "| 12 | **Cline Marketplace & Roo Code** | `mcp-manifest.json`, `llms-install.md`, `.clinerules` | **Submitted** (`cline/mcp-marketplace#4475`) + Official MCP Registry |\n"
-        "| 13 | **Windsurf & Continue.dev Hub** | `mcp-manifest.json`, `marketplaces/cline-continue-windsurf/continue.yaml` | Ready for `hub.continue.dev` & Windsurf MCP |\n"
-        "| 14 | **Zed Extensions Store** | `marketplaces/zed/` (`extension.toml`, `Cargo.toml`, `src/lib.rs`) | Ready for `zed-industries/extensions` |\n"
-        "| 15 | **Raycast Store** | `marketplaces/raycast/package.json` | Ready for `raycast/extensions` |\n"
-        "| 16 | **Block Goose, JetBrains Junie, Kimi & xAI Grok Bot** | `marketplaces/goose/extension.yaml`, `marketplaces/jetbrains/mcp.json`, `kimi/mcp.json`, `grok-bot/pair-relay.json` | Configured locally via `verdictui plugin install --all` + committed in repo |\n",
+        "|---|---|---|---|\n" + rows_md,
         encoding="utf-8",
     )
     print(f"Generated 16-store suite in {ROOT} and ZIP archives in {DIST_DIR}")
