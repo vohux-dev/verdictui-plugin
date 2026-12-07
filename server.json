@@ -12,8 +12,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/vohux-dev/verdictui-plugin/releases/download/v1.4.0/verdictui-1.4.0.mcpb",
-      "fileSha256": "49139cdecf8d941e7211df67901260e35595fc60108d15c18931866bf52089ea",
+      "identifier": "https://github.com/vohux-dev/verdictui-plugin/releases/download/v1.4.1/verdictui-1.4.1.mcpb",
+      "fileSha256": "04312782d9f0c946761654a17c2bcd88790f33f3a6b4c563fd1dfaf859e27d56",
       "transport": {
         "type": "stdio"
       },

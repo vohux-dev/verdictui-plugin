@@ -13,7 +13,11 @@ impl zed::Extension for VerdictUIMcpExtension {
         _context_server_id: &zed::ContextServerId,
         _project: &zed::Project,
     ) -> zed::Result<zed::Command> {
-        for candidate in ["/opt/homebrew/bin/verdictui", "/usr/local/bin/verdictui", "/Applications/VerdictUI.app/Contents/Helpers/verdictui"] {
+        for candidate in [
+            "/opt/homebrew/bin/verdictui",
+            "/usr/local/bin/verdictui",
+            "/Applications/VerdictUI.app/Contents/Helpers/verdictui",
+        ] {
             if Path::new(candidate).exists() {
                 return Ok(zed::Command {
                     command: candidate.to_string(),
