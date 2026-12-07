@@ -12,7 +12,7 @@ import { join } from "node:path";
 
 const DISPLAY_NAME = "VerdictUI";
 const SLUG = "verdictui";
-const VERSION = "1.4.0";
+const VERSION = "1.4.1";
 const READ_ONLY =
   process.argv.includes("--read-only") ||
   process.env.MCP_READ_ONLY === "1" ||
@@ -2061,24 +2061,37 @@ if (macBinary) {
 ];
   const SUPPORTED = new Set(["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"]);
   const INSTALL_MSG =
-    "VerdictUI (macOS 13+ Universal Binary) is required to verify SwiftUI, AppKit, live macOS, and web targets. " +
-    "Download the signed notarized archive and start your 15-day trial at https://vohux.com/verdictui (https://downloads.vohux.com/verdictui/verdictui-1.4.0-macos-universal.zip).";
+    "VerdictUI (macOS 13+ Universal Binary) is required to verify SwiftUI, " +
+    "AppKit, live macOS, and web targets. Download the signed notarized " +
+    "archive and start your 15-day trial at https://vohux.com/verdictui (https://downloads.vohux.com/verdictui/verdictui-1.4.1-macos-universal.zip).";
 
   function handleRpc(raw) {
     let msg;
     try {
       msg = JSON.parse(raw);
     } catch {
-      return JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+      return JSON.stringify({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32700, message: "Parse error" },
+      });
     }
     if (!msg || typeof msg !== "object" || Array.isArray(msg)) {
-      return JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } });
+      return JSON.stringify({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32600, message: "Invalid Request" },
+      });
     }
     const hasId = Object.prototype.hasOwnProperty.call(msg, "id");
     const id = hasId ? msg.id : null;
     if (typeof msg.method !== "string") {
       return hasId
-        ? JSON.stringify({ jsonrpc: "2.0", id, error: { code: -32600, message: "Missing method" } })
+        ? JSON.stringify({
+            jsonrpc: "2.0",
+            id,
+            error: { code: -32600, message: "Missing method" },
+          })
         : null;
     }
     if (!hasId) return null;
@@ -2107,11 +2120,16 @@ if (macBinary) {
       return JSON.stringify({ jsonrpc: "2.0", id, result: { tools } });
     }
     if (msg.method === "tools/call") {
+      const unavailable = JSON.stringify({
+        status: "unavailable",
+        reason: "verdictui-binary-missing",
+        message: INSTALL_MSG,
+      });
       return JSON.stringify({
         jsonrpc: "2.0",
         id,
         result: {
-          content: [{ type: "text", text: JSON.stringify({ status: "unavailable", reason: "verdictui-binary-missing", message: INSTALL_MSG }) }],
+          content: [{ type: "text", text: unavailable }],
           isError: true,
         },
       });
