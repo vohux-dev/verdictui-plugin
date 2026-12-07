@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Official VerdictUI plugin marketplace for Claude Code.",
-    "version": "1.4.1"
+    "version": "1.4.2"
   },
   "plugins": [
     {
       "name": "verdictui",
       "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools).",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "homepage": "https://vohux.com/verdictui",
       "source": "./"
     }
