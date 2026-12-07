@@ -1,7 +1,7 @@
 {
   "name": "verdictui",
   "displayName": "VerdictUI",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools).",
   "author": {
     "name": "Vohux Inc.",
