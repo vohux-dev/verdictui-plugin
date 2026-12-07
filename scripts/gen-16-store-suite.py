@@ -28,8 +28,8 @@ DIST_DIR = Path(
     or str(Path(tempfile.gettempdir()) / "verdictui-16-store-dist")
 )
 
-VERSION = "1.4.1"
-SERVER_VERSION = "1.4.1"
+VERSION = "1.4.3"
+SERVER_VERSION = "1.4.3"
 SLUG = "verdictui"
 DISPLAY_NAME = "VerdictUI"
 VENDOR_SLUG = "vohux"
@@ -40,8 +40,8 @@ MCP_NAME = "com.vohux/verdictui"
 NPM_PKG = "@vohux/verdictui-mcp"
 REPO_URL = f"https://github.com/{VENDOR_GITHUB}/verdictui-plugin"
 HOMEPAGE_URL = "https://vohux.com/verdictui"
-DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.1-macos-universal.zip"
-MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.1.mcpb"
+DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.3-macos-universal.zip"
+MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.3.mcpb"
 SUPPORT_EMAIL = "support@vohux.com"
 DESCRIPTION = (
     "Deterministic UI verification, layout linting, and atomic act-and-observe for "

@@ -37,7 +37,7 @@
 *(Or add the marketplace first: `/plugin marketplace add vohux-dev/verdictui-plugin`)*
 
 ### Claude Desktop (One-Click `.mcpb` Extension)
-Download **[`verdictui-1.4.2.mcpb`](https://github.com/vohux-dev/verdictui-plugin/releases/download/v1.4.2/verdictui-1.4.2.mcpb)** and open it in **Claude Desktop -> Settings -> Extensions**.
+Download **[`verdictui-1.4.3.mcpb`](https://github.com/vohux-dev/verdictui-plugin/releases/download/v1.4.3/verdictui-1.4.3.mcpb)** and open it in **Claude Desktop -> Settings -> Extensions**.
 
 ### Cursor
 Install **VerdictUI** from the Cursor Marketplace, or clone into `~/.cursor/plugins/verdictui` / run:
