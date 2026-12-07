@@ -3,7 +3,7 @@
   "plugin": "verdictui",
   "displayName": "VerdictUI",
   "bundleId": "com.vohux.verdictui",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "executionModel": "remote-mac-runner-bridge",
   "localObserverCommand": [
     "verdictui",
