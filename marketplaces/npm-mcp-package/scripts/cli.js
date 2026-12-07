@@ -51,7 +51,11 @@ if (macBinary) {
     process.on(sig, () => child.kill(sig));
   }
   child.on("exit", (code, signal) => {
-    if (signal) process.kill(process.pid, signal);
+    if (signal) {
+      for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.removeAllListeners(s);
+      process.kill(process.pid, signal);
+      return;
+    }
     process.exit(code ?? 0);
   });
 } else {
