@@ -40,7 +40,9 @@ MCP_NAME = "com.vohux/verdictui"
 NPM_PKG = "@vohux/verdictui-mcp"
 REPO_URL = f"https://github.com/{VENDOR_GITHUB}/verdictui-plugin"
 HOMEPAGE_URL = "https://vohux.com/verdictui"
-DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.3-macos-universal.zip"
+DOWNLOAD_URL = (
+    "https://downloads.vohux.com/verdictui/verdictui-1.4.3-macos-universal.zip"
+)
 MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.3.mcpb"
 SUPPORT_EMAIL = "support@vohux.com"
 DESCRIPTION = (
@@ -97,14 +99,21 @@ OPEN_WORLD_TOOLS = {
 
 
 def _title_for(tool_name: str) -> str:
-    return tool_name.replace("_", " ").title().replace("Appkit", "AppKit").replace("Ui", "UI")
+    return (
+        tool_name.replace("_", " ")
+        .title()
+        .replace("Appkit", "AppKit")
+        .replace("Ui", "UI")
+    )
 
 
 def load_annotated_tools(raw_tools_json: Path) -> list[dict[str, Any]]:
     payload = json.loads(raw_tools_json.read_text(encoding="utf-8"))
     raw_tools = payload["result"]["tools"]
     if len(raw_tools) != 30:
-        raise RuntimeError(f"Expected 30 tools from verdictui mcp, got {len(raw_tools)}")
+        raise RuntimeError(
+            f"Expected 30 tools from verdictui mcp, got {len(raw_tools)}"
+        )
     out: list[dict[str, Any]] = []
     for tool in raw_tools:
         name = str(tool["name"])
@@ -202,11 +211,11 @@ if (macBinary) {{
     process.on(sig, () => child.kill(sig));
   }}
   child.on("exit", (code, signal) => {{
-    if (signal) {
+    if (signal) {{
       for (const s of ["SIGINT", "SIGTERM", "SIGHUP"]) process.removeAllListeners(s);
       process.kill(process.pid, signal);
       return;
-    }
+    }}
     process.exit(code ?? 0);
   }});
 }} else {{
@@ -334,11 +343,16 @@ def main() -> int:
     )
     tools = load_annotated_tools(tools_path)
     rule_text = (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
-    skill_text = (ROOT / "skills" / "verdictui-verify" / "SKILL.md").read_text(encoding="utf-8")
+    skill_text = (ROOT / "skills" / "verdictui-verify" / "SKILL.md").read_text(
+        encoding="utf-8"
+    )
     icon_png = ROOT / "assets" / "icon.png"
 
     native_stdio = {"command": "verdictui", "args": ["mcp"]}
-    npx_stdio = {"command": "npx", "args": ["-y", f"github:{VENDOR_GITHUB}/verdictui-plugin"]}
+    npx_stdio = {
+        "command": "npx",
+        "args": ["-y", f"github:{VENDOR_GITHUB}/verdictui-plugin"],
+    }
     mcp_servers_native = {"mcpServers": {SLUG: native_stdio}}
     mcp_servers_npx = {"mcpServers": {SLUG: npx_stdio}}
 
@@ -692,10 +706,14 @@ def main() -> int:
     shutil.copyfile(ROOT / "mcp.json", agy_pkg / "mcp.json")
     shutil.copyfile(ROOT / "mcp_config.json", agy_pkg / "mcp_config.json")
     shutil.copyfile(icon_png, agy_pkg / "assets" / "icon.png")
-    shutil.copyfile(ROOT / "scripts" / "verdictui-mcp.sh", agy_pkg / "scripts" / "verdictui-mcp.sh")
+    shutil.copyfile(
+        ROOT / "scripts" / "verdictui-mcp.sh", agy_pkg / "scripts" / "verdictui-mcp.sh"
+    )
     (agy_pkg / "scripts" / "verdictui-mcp.sh").chmod(0o755)
     (agy_pkg / "rules" / "AGENTS.md").write_text(rule_text, encoding="utf-8")
-    (agy_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(skill_text, encoding="utf-8")
+    (agy_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(
+        skill_text, encoding="utf-8"
+    )
     _zip_directory(agy_pkg, DIST_DIR / f"{SLUG}-antigravity-{VERSION}.zip")
 
     openai_pkg = ROOT / "marketplaces" / "openai-codex"
@@ -716,7 +734,9 @@ def main() -> int:
         },
     )
     _write_json(openai_pkg / "mcp.json", mcp_servers_npx)
-    shutil.copyfile(ROOT / "codex" / "config.toml", openai_pkg / "codex" / "config.toml")
+    shutil.copyfile(
+        ROOT / "codex" / "config.toml", openai_pkg / "codex" / "config.toml"
+    )
     shutil.copyfile(icon_png, openai_pkg / "icon.png")
     (openai_pkg / "AGENTS.md").write_text(rule_text, encoding="utf-8")
     (openai_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(
@@ -727,7 +747,12 @@ def main() -> int:
     # Store #3 & #4: Tool catalog with full MCP 2025/2026 annotations
     _write_json(
         ROOT / "marketplaces" / "anthropic-connectors" / "tools-annotated.json",
-        {"version": VERSION, "mcpName": MCP_NAME, "toolCount": len(tools), "tools": tools},
+        {
+            "version": VERSION,
+            "mcpName": MCP_NAME,
+            "toolCount": len(tools),
+            "tools": tools,
+        },
     )
 
     # Complete 16-Store Playbook (`MARKETPLACE_SUBMISSIONS.md`)
@@ -836,7 +861,9 @@ def main() -> int:
             "Configured locally via `verdictui plugin install --all` + committed in repo",
         ),
     ]
-    rows_md = "".join(f"| {n} | {store} | {art} | {st} |\n" for n, store, art, st in table_rows)
+    rows_md = "".join(
+        f"| {n} | {store} | {art} | {st} |\n" for n, store, art, st in table_rows
+    )
     (ROOT / "MARKETPLACE_SUBMISSIONS.md").write_text(
         f"# {DISPLAY_NAME} — Universal 16-Store AI App Marketplace Suite (`v{VERSION}`)\n\n"
         "All 16 store manifests, cloud-scanner launchers, and archives in this repository are "
