@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "verdictui",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "title": "VerdictUI",
   "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools).",
   "icon": "icon.png",

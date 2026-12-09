@@ -28,8 +28,8 @@ DIST_DIR = Path(
     or str(Path(tempfile.gettempdir()) / "verdictui-16-store-dist")
 )
 
-VERSION = "1.4.3"
-SERVER_VERSION = "1.4.3"
+VERSION = "1.4.4"
+SERVER_VERSION = "1.4.4"
 SLUG = "verdictui"
 DISPLAY_NAME = "VerdictUI"
 VENDOR_SLUG = "vohux"
@@ -41,9 +41,9 @@ NPM_PKG = "@vohux/verdictui-mcp"
 REPO_URL = f"https://github.com/{VENDOR_GITHUB}/verdictui-plugin"
 HOMEPAGE_URL = "https://vohux.com/verdictui"
 DOWNLOAD_URL = (
-    "https://downloads.vohux.com/verdictui/verdictui-1.4.3-macos-universal.zip"
+    "https://downloads.vohux.com/verdictui/verdictui-1.4.4-macos-universal.zip"
 )
-MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.3.mcpb"
+MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.4.mcpb"
 SUPPORT_EMAIL = "support@vohux.com"
 DESCRIPTION = (
     "Deterministic UI verification, layout linting, and atomic act-and-observe for "
@@ -109,7 +109,7 @@ def _title_for(tool_name: str) -> str:
 
 def load_annotated_tools(raw_tools_json: Path) -> list[dict[str, Any]]:
     payload = json.loads(raw_tools_json.read_text(encoding="utf-8"))
-    raw_tools = payload["result"]["tools"]
+    raw_tools = payload["tools"] if "tools" in payload else payload["result"]["tools"]
     if len(raw_tools) != 30:
         raise RuntimeError(
             f"Expected 30 tools from verdictui mcp, got {len(raw_tools)}"
@@ -337,9 +337,11 @@ if (macBinary) {{
 
 
 def main() -> int:
+    default_tmp = Path(tempfile.gettempdir()) / "vui-30-tools.json"
+    committed_tools = ROOT / "marketplaces" / "anthropic-connectors" / "tools-annotated.json"
     tools_path = Path(
         os.environ.get("VERDICTUI_TOOLS_JSON")
-        or str(Path(tempfile.gettempdir()) / "vui-30-tools.json")
+        or (str(default_tmp) if default_tmp.is_file() else str(committed_tools))
     )
     tools = load_annotated_tools(tools_path)
     rule_text = (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
@@ -780,7 +782,7 @@ def main() -> int:
         (
             "4",
             "**Claude Desktop Extensions (`.mcpb`)**",
-            f"`verdictui-{VERSION}.mcpb` (`sha256: 04312782...`)",
+            f"`verdictui-{VERSION}.mcpb` (`sha256: 625b1daa...`)",
             f"Live on Cloudflare R2 (`{MCPB_URL}`) & GitHub Release `v{VERSION}`",
         ),
         (
