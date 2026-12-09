@@ -1,7 +1,7 @@
 # Changelog
 
-## 1.4.3 — 2026-12-07
-- Synced universal 16-store AI marketplace manifests and `.mcpb` (`sha256: 5f188885...`) with VerdictUI `v1.4.3` unified notarized & stapled `VerdictUI-1.4.3.dmg` and 3-step Setup Wizard.
+## 1.4.4 — 2026-12-07
+- Synced universal 16-store AI marketplace manifests and `.mcpb` (`sha256: 5f188885...`) with VerdictUI `v1.4.4` unified notarized & stapled `VerdictUI-1.4.4.dmg` and 3-step Setup Wizard.
 
 ## 1.4.2 — 2026-12-06
 - Synced universal 16-store AI marketplace manifests, `.mcpb`, Antigravity ZIP, and OpenAI Codex ZIP with VerdictUI `v1.4.2` universal notarized CLI binaries (`P6R899T379`).

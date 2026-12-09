@@ -12,7 +12,7 @@ import { join } from "node:path";
 
 const DISPLAY_NAME = "VerdictUI";
 const SLUG = "verdictui";
-const VERSION = "1.4.3";
+const VERSION = "1.4.4";
 const READ_ONLY =
   process.argv.includes("--read-only") ||
   process.env.MCP_READ_ONLY === "1" ||
@@ -2067,7 +2067,7 @@ if (macBinary) {
   const INSTALL_MSG =
     "VerdictUI (macOS 13+ Universal Binary) is required to verify SwiftUI, " +
     "AppKit, live macOS, and web targets. Download the signed notarized " +
-    "archive and start your 15-day trial at https://vohux.com/verdictui (https://downloads.vohux.com/verdictui/verdictui-1.4.3-macos-universal.zip).";
+    "archive and start your 15-day trial at https://vohux.com/verdictui (https://downloads.vohux.com/verdictui/verdictui-1.4.4-macos-universal.zip).";
 
   function handleRpc(raw) {
     let msg;
