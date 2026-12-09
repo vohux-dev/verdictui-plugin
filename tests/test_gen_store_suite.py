@@ -39,3 +39,10 @@ def test_all_plugin_json_manifests_are_valid() -> None:
         assert manifest.is_file(), f"missing manifest: {rel}"
         parsed = json.loads(manifest.read_text(encoding="utf-8"))
         assert isinstance(parsed, dict)
+
+
+def test_plugin_root_excludes_root_claude_and_agents_md_for_strict_validators() -> None:
+    assert not (ROOT / "CLAUDE.md").exists(), "root CLAUDE.md breaks claude plugin validate --strict"
+    assert not (ROOT / "AGENTS.md").exists(), "root AGENTS.md breaks agy plugin validate --strict"
+    assert (ROOT / "rules" / "AGENTS.md").is_file()
+    assert (ROOT / "CONTRIBUTING.md").is_file()
