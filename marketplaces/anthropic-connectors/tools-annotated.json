@@ -1,7 +1,7 @@
 {
-  "version": "1.4.4",
+  "version": "1.5.0",
   "mcpName": "com.vohux/verdictui",
-  "toolCount": 30,
+  "toolCount": 35,
   "tools": [
     {
       "name": "list_scenarios",
@@ -2003,6 +2003,249 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": true
+      }
+    },
+    {
+      "name": "simulator_list",
+      "title": "Simulator List",
+      "description": "List booted iOS, iPadOS, tvOS, watchOS, and visionOS CoreSimulator devices via xcrun simctl.",
+      "inputSchema": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Simulator List",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "simulator_render",
+      "title": "Simulator Render",
+      "description": "Capture a booted iOS/visionOS simulator framebuffer via xcrun simctl (no Screen Recording TCC prompt) and return its Vision-synthesized semantic tree.",
+      "inputSchema": {
+        "properties": {
+          "action": {
+            "description": "Simulator action verb: tap, swipe, scroll, appearance, or content_size.",
+            "type": "string"
+          },
+          "appearance": {
+            "description": "Optional appearance preset: 'light' or 'dark'.",
+            "type": "string"
+          },
+          "bundle_id": {
+            "description": "Optional app bundle identifier to launch before inspecting or acting.",
+            "type": "string"
+          },
+          "content_size": {
+            "description": "Optional Dynamic Type category (e.g. 'large', 'accessibility-large').",
+            "type": "string"
+          },
+          "device": {
+            "description": "Target simulator: 'booted' (default), device name substring, or UDID.",
+            "type": "string"
+          },
+          "end_x": {
+            "description": "End X coordinate in window points for swipe/scroll.",
+            "type": "number"
+          },
+          "end_y": {
+            "description": "End Y coordinate in window points for swipe/scroll.",
+            "type": "number"
+          },
+          "expect_text": {
+            "description": "Text that must be observed on screen; mismatch is a FAIL verdict.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Value for appearance ('light'|'dark') or content_size.",
+            "type": "string"
+          },
+          "x": {
+            "description": "Start X coordinate in window points for tap/swipe/scroll.",
+            "type": "number"
+          },
+          "y": {
+            "description": "Start Y coordinate in window points for tap/swipe/scroll.",
+            "type": "number"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Simulator Render",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "simulator_verify",
+      "title": "Simulator Verify",
+      "description": "Capture, OCR/WCAG-AA color-sample, and semantically judge a booted iOS/visionOS simulator screen with optional appearance, Dynamic Type, and expect_text.",
+      "inputSchema": {
+        "properties": {
+          "action": {
+            "description": "Simulator action verb: tap, swipe, scroll, appearance, or content_size.",
+            "type": "string"
+          },
+          "appearance": {
+            "description": "Optional appearance preset: 'light' or 'dark'.",
+            "type": "string"
+          },
+          "bundle_id": {
+            "description": "Optional app bundle identifier to launch before inspecting or acting.",
+            "type": "string"
+          },
+          "content_size": {
+            "description": "Optional Dynamic Type category (e.g. 'large', 'accessibility-large').",
+            "type": "string"
+          },
+          "device": {
+            "description": "Target simulator: 'booted' (default), device name substring, or UDID.",
+            "type": "string"
+          },
+          "end_x": {
+            "description": "End X coordinate in window points for swipe/scroll.",
+            "type": "number"
+          },
+          "end_y": {
+            "description": "End Y coordinate in window points for swipe/scroll.",
+            "type": "number"
+          },
+          "expect_text": {
+            "description": "Text that must be observed on screen; mismatch is a FAIL verdict.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Value for appearance ('light'|'dark') or content_size.",
+            "type": "string"
+          },
+          "x": {
+            "description": "Start X coordinate in window points for tap/swipe/scroll.",
+            "type": "number"
+          },
+          "y": {
+            "description": "Start Y coordinate in window points for tap/swipe/scroll.",
+            "type": "number"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Simulator Verify",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "simulator_act",
+      "title": "Simulator Act",
+      "description": "Perform a simulator action (tap, swipe, scroll, appearance, content_size), observe the resulting semantic TreeDiff, and judge the post-action state.",
+      "inputSchema": {
+        "properties": {
+          "action": {
+            "description": "Simulator action verb: tap, swipe, scroll, appearance, or content_size.",
+            "type": "string"
+          },
+          "appearance": {
+            "description": "Optional appearance preset: 'light' or 'dark'.",
+            "type": "string"
+          },
+          "bundle_id": {
+            "description": "Optional app bundle identifier to launch before inspecting or acting.",
+            "type": "string"
+          },
+          "content_size": {
+            "description": "Optional Dynamic Type category (e.g. 'large', 'accessibility-large').",
+            "type": "string"
+          },
+          "device": {
+            "description": "Target simulator: 'booted' (default), device name substring, or UDID.",
+            "type": "string"
+          },
+          "end_x": {
+            "description": "End X coordinate in window points for swipe/scroll.",
+            "type": "number"
+          },
+          "end_y": {
+            "description": "End Y coordinate in window points for swipe/scroll.",
+            "type": "number"
+          },
+          "expect_text": {
+            "description": "Text that must be observed on screen; mismatch is a FAIL verdict.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Value for appearance ('light'|'dark') or content_size.",
+            "type": "string"
+          },
+          "x": {
+            "description": "Start X coordinate in window points for tap/swipe/scroll.",
+            "type": "number"
+          },
+          "y": {
+            "description": "Start Y coordinate in window points for tap/swipe/scroll.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Simulator Act",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_project",
+      "title": "Check Project",
+      "description": "Run all declared checks in .verdictui/checks.json (with optional matrix, matrix_preset, filter, and json|sarif|markdown|agent-brief output).",
+      "inputSchema": {
+        "properties": {
+          "filter": {
+            "description": "Optional substring or glob filter matching check names.",
+            "type": "string"
+          },
+          "format": {
+            "description": "Output format: 'json' (default), 'sarif', 'markdown', or 'agent-brief'.",
+            "type": "string"
+          },
+          "matrix": {
+            "description": "Expand eligible checks across the 4-viewport Light/Dark matrix.",
+            "type": "boolean"
+          },
+          "matrix_preset": {
+            "description": "Matrix preset when matrix is true: 'four-viewport' (default), 'appearance', or 'full'.",
+            "type": "string"
+          },
+          "root": {
+            "description": "Project root directory containing .verdictui/checks.json (default: current working directory).",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Check Project",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     }
   ]

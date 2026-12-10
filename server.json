@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.vohux/verdictui",
   "title": "VerdictUI",
-  "description": "Deterministic UI verification for SwiftUI, AppKit, Simulators, macOS & web (30 MCP tools).",
-  "version": "1.4.4",
+  "description": "Deterministic UI verification for SwiftUI, AppKit, Simulators, macOS & web (35 MCP tools).",
+  "version": "1.5.0",
   "websiteUrl": "https://vohux.com/verdictui",
   "repository": {
     "url": "https://github.com/vohux-dev/verdictui-plugin",
@@ -12,8 +12,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/vohux-dev/verdictui-plugin/releases/download/v1.4.4/verdictui-1.4.4.mcpb",
-      "fileSha256": "625b1daa34a812358bbbc2806f47f2bdb284a4b144f6acc413b3ee47f333004d",
+      "identifier": "https://github.com/vohux-dev/verdictui-plugin/releases/download/v1.5.0/verdictui-1.5.0.mcpb",
+      "fileSha256": "045ce6829595a44df59741f08ba0bb7e19ab5f2f53d59286e99112c995f37fe4",
       "transport": {
         "type": "stdio"
       },

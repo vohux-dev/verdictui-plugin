@@ -4,7 +4,7 @@
     {
       "name": "verdictui",
       "source": ".",
-      "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools)."
+      "description": "Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, iOS/visionOS Simulators, and web browsers (35 MCP tools)."
     }
   ]
 }
