@@ -53,7 +53,7 @@ Fastest loop (~40–50 ms, windowless, deterministic virtual-clock settle):
 - `simulator_list()` — list booted CoreSimulator devices (`xcrun simctl list devices booted -j`).
 - `simulator_render(device?, bundle_id?, appearance?, content_size?)` — capture simulator framebuffer and emit Vision + `ColorSampler` semantic tree.
 - `simulator_verify(device?, bundle_id?, appearance?, content_size?, expect_text?)` — judge simulator layout, tap targets, WCAG AA contrast, and `expect_text`.
-- `simulator_act(device?, bundle_id?, action, value?, x?, y?, end_x?, end_y?, expect_text?)` — perform `tap`/`swipe`/`scroll`/`appearance`/`content_size` and observe `TreeDiff` + `Verdict`.
+- `simulator_act(device?, bundle_id?, action, value?, x?, y?, end_x?, end_y?, expect_text?)` — perform `tap`/`swipe`/`scroll`/`appearance`/`content_size`/`open_url` and observe `TreeDiff` + `Verdict`.
 
 ### 6. Project Checks & 4-Viewport Light/Dark Matrix
 - `check_project(root?, filter?, matrix?, matrix_preset?, format?)` — run `.verdictui/checks.json` across SwiftUI, AppKit, Live, Simulator, and Web URLs with optional 4-viewport Light/Dark matrix and `json`/`sarif`/`markdown` output.
