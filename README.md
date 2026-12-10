@@ -1,4 +1,4 @@
-# VerdictUI — Universal UI Verification Plugin (30 MCP Tools)
+# VerdictUI — Universal UI Verification Plugin (35 MCP Tools)
 
 <p align="center">
   <img src="assets/icon-400.png" width="128" height="128" alt="VerdictUI Icon" />
@@ -37,7 +37,7 @@
 *(Or add the marketplace first: `/plugin marketplace add vohux-dev/verdictui-plugin`)*
 
 ### Claude Desktop (One-Click `.mcpb` Extension)
-Download **[`verdictui-1.4.4.mcpb`](https://github.com/vohux-dev/verdictui-plugin/releases/download/v1.4.4/verdictui-1.4.4.mcpb)** and open it in **Claude Desktop -> Settings -> Extensions**.
+Download **[`verdictui-1.5.0.mcpb`](https://github.com/vohux-dev/verdictui-plugin/releases/download/v1.5.0/verdictui-1.5.0.mcpb)** and open it in **Claude Desktop -> Settings -> Extensions**.
 
 ### Cursor
 Install **VerdictUI** from the Cursor Marketplace, or clone into `~/.cursor/plugins/verdictui` / run:

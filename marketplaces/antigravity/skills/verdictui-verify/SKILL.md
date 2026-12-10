@@ -1,6 +1,6 @@
 ---
 name: verdictui-verify
-description: Verify, inspect, and drive SwiftUI, AppKit, live macOS apps, and web pages deterministically with VerdictUI's 30 MCP tools and CLI — replacing screenshot-wait-click loops with settled semantic trees and atomic act-and-observe verdicts.
+description: Verify, inspect, and drive SwiftUI, AppKit, live macOS apps, iOS/visionOS simulators, and web pages deterministically with VerdictUI's 35 MCP tools and CLI — replacing screenshot-wait-click loops with settled semantic trees and atomic act-and-observe verdicts.
 ---
 
 # VerdictUI — Agent Verification Skill
@@ -9,11 +9,11 @@ Use VerdictUI whenever building, auditing, debugging, or testing **SwiftUI**, **
 
 ## Quick Setup & Licence Check
 
-- Check licence status: `verdictui licence status` (activate a 15-day trial or Polar.sh key via `verdictui licence activate <KEY>` from https://vohux.com/verdictui).
+- Check licence status: `verdictui licence status` (activate a 15-day free trial or Polar.sh key in `VerdictUI.app`'s Setup Wizard from https://vohux.com/verdictui, or via `verdictui licence trial` / `pbpaste | verdictui licence activate -` on headless Macs).
 - Run project-declared UI gates: `verdictui check` (reads `.verdictui/checks.json`).
 - Discover uncovered SwiftUI/AppKit views: `verdictui discover Sources --uncovered --summary`.
 
-## Choosing the Right Surface (30 MCP Tools)
+## Choosing the Right Surface (35 MCP Tools)
 
 ### 1. In-Process SwiftUI Scenarios (`VerdictUIProbe`)
 Fastest loop (~40–50 ms, windowless, deterministic virtual-clock settle):
@@ -48,3 +48,12 @@ Fastest loop (~40–50 ms, windowless, deterministic virtual-clock settle):
 - `web_eval(profile?, expression, node?)` — Promise-aware JS evaluation with 256 KB cap and secret redaction.
 - `web_capture(profile?, node?, output_path?, baseline_path?)` — viewport/element PNG + `<canvas>` blank-check + `PixelDiff`.
 - `web_handoff(profile?, url?, cdp_url?, expect_text?, expect_url?, timeout?, keep_headed?)` — hand off CAPTCHA/Passkey/SSO gates to a visible window and resume warm headless automation once met.
+
+### 5. iOS / iPadOS / visionOS Simulators (`SimulatorRuntime` — No TCC Prompts)
+- `simulator_list()` — list booted CoreSimulator devices (`xcrun simctl list devices booted -j`).
+- `simulator_render(device?, bundle_id?, appearance?, content_size?)` — capture simulator framebuffer and emit Vision + `ColorSampler` semantic tree.
+- `simulator_verify(device?, bundle_id?, appearance?, content_size?, expect_text?)` — judge simulator layout, tap targets, WCAG AA contrast, and `expect_text`.
+- `simulator_act(device?, bundle_id?, action, value?, x?, y?, end_x?, end_y?, expect_text?)` — perform `tap`/`swipe`/`scroll`/`appearance`/`content_size` and observe `TreeDiff` + `Verdict`.
+
+### 6. Project Checks & 4-Viewport Light/Dark Matrix
+- `check_project(root?, filter?, matrix?, matrix_preset?, format?)` — run `.verdictui/checks.json` across SwiftUI, AppKit, Live, Simulator, and Web URLs with optional 4-viewport Light/Dark matrix and `json`/`sarif`/`markdown` output.

@@ -23,13 +23,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST_DIR = Path(
-    os.environ.get("VERDICTUI_DIST_DIR")
-    or str(Path(tempfile.gettempdir()) / "verdictui-16-store-dist")
-)
+DIST_DIR = Path(os.environ.get("VERDICTUI_DIST_DIR") or str(Path(tempfile.gettempdir()) / "verdictui-16-store-dist"))
 
-VERSION = "1.4.4"
-SERVER_VERSION = "1.4.4"
+VERSION = "1.5.0"
+SERVER_VERSION = "1.5.0"
 SLUG = "verdictui"
 DISPLAY_NAME = "VerdictUI"
 VENDOR_SLUG = "vohux"
@@ -40,14 +37,12 @@ MCP_NAME = "com.vohux/verdictui"
 NPM_PKG = "@vohux/verdictui-mcp"
 REPO_URL = f"https://github.com/{VENDOR_GITHUB}/verdictui-plugin"
 HOMEPAGE_URL = "https://vohux.com/verdictui"
-DOWNLOAD_URL = (
-    "https://downloads.vohux.com/verdictui/verdictui-1.4.4-macos-universal.zip"
-)
-MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.4.4.mcpb"
+DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-1.5.0-macos-universal.zip"
+MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.5.0.mcpb"
 SUPPORT_EMAIL = "support@vohux.com"
 DESCRIPTION = (
     "Deterministic UI verification, layout linting, and atomic act-and-observe for "
-    "SwiftUI, AppKit, macOS Accessibility/Vision, and web browsers (30 MCP tools)."
+    "SwiftUI, AppKit, macOS Accessibility/Vision, iOS/visionOS Simulators, and web browsers (35 MCP tools)."
 )
 KEYWORDS = [
     "verdictui",
@@ -81,6 +76,10 @@ READ_ONLY_TOOLS = {
     "web_verify",
     "web_capture",
     "judge_web",
+    "simulator_list",
+    "simulator_render",
+    "simulator_verify",
+    "check_project",
 }
 OPEN_WORLD_TOOLS = {
     "web_open",
@@ -99,21 +98,14 @@ OPEN_WORLD_TOOLS = {
 
 
 def _title_for(tool_name: str) -> str:
-    return (
-        tool_name.replace("_", " ")
-        .title()
-        .replace("Appkit", "AppKit")
-        .replace("Ui", "UI")
-    )
+    return tool_name.replace("_", " ").title().replace("Appkit", "AppKit").replace("Ui", "UI")
 
 
 def load_annotated_tools(raw_tools_json: Path) -> list[dict[str, Any]]:
     payload = json.loads(raw_tools_json.read_text(encoding="utf-8"))
     raw_tools = payload["tools"] if "tools" in payload else payload["result"]["tools"]
-    if len(raw_tools) != 30:
-        raise RuntimeError(
-            f"Expected 30 tools from verdictui mcp, got {len(raw_tools)}"
-        )
+    if len(raw_tools) != 35:
+        raise RuntimeError(f"Expected 35 tools from verdictui mcp, got {len(raw_tools)}")
     out: list[dict[str, Any]] = []
     for tool in raw_tools:
         name = str(tool["name"])
@@ -340,14 +332,11 @@ def main() -> int:
     default_tmp = Path(tempfile.gettempdir()) / "vui-30-tools.json"
     committed_tools = ROOT / "marketplaces" / "anthropic-connectors" / "tools-annotated.json"
     tools_path = Path(
-        os.environ.get("VERDICTUI_TOOLS_JSON")
-        or (str(default_tmp) if default_tmp.is_file() else str(committed_tools))
+        os.environ.get("VERDICTUI_TOOLS_JSON") or (str(default_tmp) if default_tmp.is_file() else str(committed_tools))
     )
     tools = load_annotated_tools(tools_path)
     rule_text = (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
-    skill_text = (ROOT / "skills" / "verdictui-verify" / "SKILL.md").read_text(
-        encoding="utf-8"
-    )
+    skill_text = (ROOT / "skills" / "verdictui-verify" / "SKILL.md").read_text(encoding="utf-8")
     icon_png = ROOT / "assets" / "icon.png"
 
     native_stdio = {"command": "verdictui", "args": ["mcp"]}
@@ -375,7 +364,7 @@ def main() -> int:
     (ROOT / "rules" / "verdictui-verify.mdc").write_text(
         "---\n"
         "description: Verify SwiftUI, AppKit, live macOS apps, and web pages "
-        "deterministically with VerdictUI (30 MCP tools)\n"
+        "deterministically with VerdictUI (35 MCP tools)\n"
         "alwaysApply: true\n"
         "---\n\n" + rule_text,
         encoding="utf-8",
@@ -406,9 +395,7 @@ def main() -> int:
     )
     vscode_uri = f"vscode:mcp/install?{vscode_payload}"
     vscode_insiders_uri = f"vscode-insiders:mcp/install?{vscode_payload}"
-    cursor_cfg = urllib.parse.quote(
-        json.dumps({"command": "verdictui", "args": ["mcp"]}, separators=(",", ":"))
-    )
+    cursor_cfg = urllib.parse.quote(json.dumps({"command": "verdictui", "args": ["mcp"]}, separators=(",", ":")))
     cursor_uri = f"cursor://anysphere.cursor-deeplink/mcp/install?name={SLUG}&config={cursor_cfg}"
     _write_json(
         ROOT / "marketplaces" / "vscode-copilot" / "deep-links.json",
@@ -485,7 +472,7 @@ def main() -> int:
         "# VerdictUI MCP Installation Guide for AI Agents (`llms-install.md`)\n\n"
         "VerdictUI is a native macOS 13+ Universal Binary (`verdictui`) providing "
         "deterministic UI verification across SwiftUI, AppKit, live macOS "
-        "Accessibility/Vision, and Chrome web sessions via 30 stdio MCP tools.\n\n"
+        "Accessibility/Vision, iOS/visionOS Simulators, and Chrome web sessions via 35 stdio MCP tools.\n\n"
         "## Step 1: Ensure `verdictui` Is Installed on macOS\n"
         f"Download the Apple-notarized Universal archive (`arm64` + `x86_64`): {DOWNLOAD_URL}\n"
         f"Start a 15-day free trial or subscribe at `{HOMEPAGE_URL}` "
@@ -520,10 +507,7 @@ def main() -> int:
     # Store #7 & #16: Codex + Kimi + Grok Bot Relay
     (ROOT / "codex").mkdir(parents=True, exist_ok=True)
     (ROOT / "codex" / "config.toml").write_text(
-        "# Add to ~/.codex/config.toml\n"
-        f"[mcp_servers.{SLUG}]\n"
-        'command = "verdictui"\n'
-        'args = ["mcp"]\n',
+        f'# Add to ~/.codex/config.toml\n[mcp_servers.{SLUG}]\ncommand = "verdictui"\nargs = ["mcp"]\n',
         encoding="utf-8",
     )
     _write_json(ROOT / "kimi" / "mcp.json", mcp_servers_native)
@@ -687,12 +671,7 @@ def main() -> int:
     goose_dir = ROOT / "marketplaces" / "goose"
     goose_dir.mkdir(parents=True, exist_ok=True)
     (goose_dir / "extension.yaml").write_text(
-        f"id: {SLUG}\n"
-        f"name: {DISPLAY_NAME}\n"
-        f"description: {DESCRIPTION}\n"
-        "type: stdio\n"
-        "cmd: verdictui\n"
-        'args: ["mcp"]\n',
+        f'id: {SLUG}\nname: {DISPLAY_NAME}\ndescription: {DESCRIPTION}\ntype: stdio\ncmd: verdictui\nargs: ["mcp"]\n',
         encoding="utf-8",
     )
     _write_json(ROOT / "marketplaces" / "jetbrains" / "mcp.json", mcp_servers_native)
@@ -708,14 +687,10 @@ def main() -> int:
     shutil.copyfile(ROOT / "mcp.json", agy_pkg / "mcp.json")
     shutil.copyfile(ROOT / "mcp_config.json", agy_pkg / "mcp_config.json")
     shutil.copyfile(icon_png, agy_pkg / "assets" / "icon.png")
-    shutil.copyfile(
-        ROOT / "scripts" / "verdictui-mcp.sh", agy_pkg / "scripts" / "verdictui-mcp.sh"
-    )
+    shutil.copyfile(ROOT / "scripts" / "verdictui-mcp.sh", agy_pkg / "scripts" / "verdictui-mcp.sh")
     (agy_pkg / "scripts" / "verdictui-mcp.sh").chmod(0o755)
     (agy_pkg / "rules" / "AGENTS.md").write_text(rule_text, encoding="utf-8")
-    (agy_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(
-        skill_text, encoding="utf-8"
-    )
+    (agy_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(skill_text, encoding="utf-8")
     _zip_directory(agy_pkg, DIST_DIR / f"{SLUG}-antigravity-{VERSION}.zip")
 
     openai_pkg = ROOT / "marketplaces" / "openai-codex"
@@ -736,14 +711,10 @@ def main() -> int:
         },
     )
     _write_json(openai_pkg / "mcp.json", mcp_servers_npx)
-    shutil.copyfile(
-        ROOT / "codex" / "config.toml", openai_pkg / "codex" / "config.toml"
-    )
+    shutil.copyfile(ROOT / "codex" / "config.toml", openai_pkg / "codex" / "config.toml")
     shutil.copyfile(icon_png, openai_pkg / "icon.png")
     (openai_pkg / "AGENTS.md").write_text(rule_text, encoding="utf-8")
-    (openai_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(
-        skill_text, encoding="utf-8"
-    )
+    (openai_pkg / "skills" / "verdictui-verify" / "SKILL.md").write_text(skill_text, encoding="utf-8")
     _zip_directory(openai_pkg, DIST_DIR / f"{SLUG}-openai-codex-{VERSION}.zip")
 
     # Store #3 & #4: Tool catalog with full MCP 2025/2026 annotations
@@ -769,15 +740,16 @@ def main() -> int:
             "2",
             "**Claude Code Plugin Marketplace**",
             "`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`",
-            f"Validated `--profile directory --strict` (`0` errors/warnings); "
-            f"`/plugin marketplace add {VENDOR_GITHUB}/verdictui-plugin`",
+            (
+                f"Validated `--profile directory --strict` (`0` errors/warnings); "
+                f"`/plugin marketplace add {VENDOR_GITHUB}/verdictui-plugin`"
+            ),
         ),
         (
             "3",
             "**Anthropic Claude Connectors Directory**",
             "`marketplaces/anthropic-connectors/tools-annotated.json` + `.claude-plugin/`",
-            "Submit `https://github.com/vohux-dev/verdictui-plugin` at "
-            "`https://claude.ai/directory/manage`",
+            ("Submit `https://github.com/vohux-dev/verdictui-plugin` at `https://claude.ai/directory/manage`"),
         ),
         (
             "4",
@@ -788,23 +760,22 @@ def main() -> int:
         (
             "5",
             "**Official MCP Registry + npm Launcher**",
-            f"`server.json` (`{MCP_NAME}@{SERVER_VERSION}`) + "
-            f"`marketplaces/npm-mcp-package/` (`{NPM_PKG}`)",
-            "**LIVE** on `registry.modelcontextprotocol.io` (`isLatest: true`) + "
-            f"`npx github:{VENDOR_GITHUB}/verdictui-plugin`",
+            (f"`server.json` (`{MCP_NAME}@{SERVER_VERSION}`) + `marketplaces/npm-mcp-package/` (`{NPM_PKG}`)"),
+            (
+                "**LIVE** on `registry.modelcontextprotocol.io` (`isLatest: true`) + "
+                f"`npx github:{VENDOR_GITHUB}/verdictui-plugin`"
+            ),
         ),
         (
             "6",
             "**Cursor Marketplace & Cursor Directory**",
-            "`.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`, "
-            "`rules/verdictui-verify.mdc`",
+            ("`.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`, `rules/verdictui-verify.mdc`"),
             "Ready; submit repo at `https://cursor.com/marketplace/publish`",
         ),
         (
             "7",
             "**OpenAI ChatGPT & Codex Directory**",
-            f"`marketplaces/openai-codex/`, `verdictui-openai-codex-{VERSION}.zip`, "
-            "`codex/config.toml`",
+            (f"`marketplaces/openai-codex/`, `verdictui-openai-codex-{VERSION}.zip`, `codex/config.toml`"),
             f"Live on R2 & GitHub Release `v{VERSION}`; upload ZIP in OpenAI Developer Portal",
         ),
         (
@@ -822,7 +793,7 @@ def main() -> int:
         (
             "10",
             "**Glama MCP Directory**",
-            "`glama.json` + cloud-scanner 30-tool Node entrypoint",
+            "`glama.json` + cloud-scanner 35-tool Node entrypoint",
             "Synced from Official MCP Registry / claim at `https://glama.ai/mcp/servers`",
         ),
         (
@@ -858,14 +829,14 @@ def main() -> int:
         (
             "16",
             "**Block Goose, JetBrains Junie, Kimi & xAI Grok Bot**",
-            "`marketplaces/goose/extension.yaml`, `marketplaces/jetbrains/mcp.json`, "
-            "`kimi/mcp.json`, `grok-bot/pair-relay.json`",
+            (
+                "`marketplaces/goose/extension.yaml`, `marketplaces/jetbrains/mcp.json`, "
+                "`kimi/mcp.json`, `grok-bot/pair-relay.json`"
+            ),
             "Configured locally via `verdictui plugin install --all` + committed in repo",
         ),
     ]
-    rows_md = "".join(
-        f"| {n} | {store} | {art} | {st} |\n" for n, store, art, st in table_rows
-    )
+    rows_md = "".join(f"| {n} | {store} | {art} | {st} |\n" for n, store, art, st in table_rows)
     (ROOT / "MARKETPLACE_SUBMISSIONS.md").write_text(
         f"# {DISPLAY_NAME} — Universal 16-Store AI App Marketplace Suite (`v{VERSION}`)\n\n"
         "All 16 store manifests, cloud-scanner launchers, and archives in this repository are "

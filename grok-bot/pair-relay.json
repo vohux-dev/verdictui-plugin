@@ -3,7 +3,7 @@
   "plugin": "verdictui",
   "displayName": "VerdictUI",
   "bundleId": "com.vohux.verdictui",
-  "version": "1.4.4",
+  "version": "1.5.0",
   "executionModel": "remote-mac-runner-bridge",
   "localObserverCommand": [
     "verdictui",
@@ -17,6 +17,7 @@
   "readOnlyTools": [
     "actions",
     "baseline_diff",
+    "check_project",
     "focus",
     "judge_appkit",
     "judge_web",
@@ -27,6 +28,9 @@
     "live_verify",
     "live_vision_inspect",
     "render",
+    "simulator_list",
+    "simulator_render",
+    "simulator_verify",
     "sweep",
     "verify",
     "visualize",
