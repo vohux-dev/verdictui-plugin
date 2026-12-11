@@ -1,6 +1,6 @@
 id: verdictui
 name: VerdictUI
-description: Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, iOS/visionOS Simulators, and web browsers (35 MCP tools).
+description: Deterministic UI verification, layout linting, and atomic act-and-observe for SwiftUI, AppKit, macOS Accessibility/Vision, iOS/visionOS Simulators, and web browsers (36 MCP tools).
 type: stdio
 cmd: verdictui
 args: ["mcp"]
