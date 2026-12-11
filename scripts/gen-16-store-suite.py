@@ -25,8 +25,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DIST_DIR = Path(os.environ.get("VERDICTUI_DIST_DIR") or str(Path(tempfile.gettempdir()) / "verdictui-16-store-dist"))
 
-VERSION = "1.5.0"
-SERVER_VERSION = "1.5.0"
+VERSION = "1.7.0"
+SERVER_VERSION = "1.7.0"
 SLUG = "verdictui"
 DISPLAY_NAME = "VerdictUI"
 VENDOR_SLUG = "vohux"
@@ -37,12 +37,12 @@ MCP_NAME = "com.vohux/verdictui"
 NPM_PKG = "@vohux/verdictui-mcp"
 REPO_URL = f"https://github.com/{VENDOR_GITHUB}/verdictui-plugin"
 HOMEPAGE_URL = "https://vohux.com/verdictui"
-DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-1.5.0-macos-universal.zip"
-MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.5.0.mcpb"
+DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-1.7.0-macos-universal.zip"
+MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.7.0.mcpb"
 SUPPORT_EMAIL = "support@vohux.com"
 DESCRIPTION = (
     "Deterministic UI verification, layout linting, and atomic act-and-observe for "
-    "SwiftUI, AppKit, macOS Accessibility/Vision, iOS/visionOS Simulators, and web browsers (35 MCP tools)."
+    "SwiftUI, AppKit, macOS Accessibility/Vision, iOS/visionOS Simulators, and web browsers (36 MCP tools)."
 )
 KEYWORDS = [
     "verdictui",
@@ -364,7 +364,7 @@ def main() -> int:
     (ROOT / "rules" / "verdictui-verify.mdc").write_text(
         "---\n"
         "description: Verify SwiftUI, AppKit, live macOS apps, and web pages "
-        "deterministically with VerdictUI (35 MCP tools)\n"
+        "deterministically with VerdictUI (36 MCP tools)\n"
         "alwaysApply: true\n"
         "---\n\n" + rule_text,
         encoding="utf-8",
