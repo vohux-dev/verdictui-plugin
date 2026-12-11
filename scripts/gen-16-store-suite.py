@@ -25,8 +25,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DIST_DIR = Path(os.environ.get("VERDICTUI_DIST_DIR") or str(Path(tempfile.gettempdir()) / "verdictui-16-store-dist"))
 
-VERSION = "1.7.0"
-SERVER_VERSION = "1.7.0"
+VERSION = "1.8.0"
+SERVER_VERSION = "1.8.0"
 SLUG = "verdictui"
 DISPLAY_NAME = "VerdictUI"
 VENDOR_SLUG = "vohux"
@@ -37,8 +37,8 @@ MCP_NAME = "com.vohux/verdictui"
 NPM_PKG = "@vohux/verdictui-mcp"
 REPO_URL = f"https://github.com/{VENDOR_GITHUB}/verdictui-plugin"
 HOMEPAGE_URL = "https://vohux.com/verdictui"
-DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-1.7.0-macos-universal.zip"
-MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.7.0.mcpb"
+DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-1.8.0-macos-universal.zip"
+MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-1.8.0.mcpb"
 SUPPORT_EMAIL = "support@vohux.com"
 DESCRIPTION = (
     "Deterministic UI verification, layout linting, and atomic act-and-observe for "
