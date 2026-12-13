@@ -23,7 +23,7 @@ Fastest loop (~40–50 ms, windowless, deterministic virtual-clock settle):
 - `focus(scenario, node_path)` — inspect a single subtree.
 - `actions(scenario)` — list actionable probes and accepted verbs (`tap`, `toggle`, `setText`, `setSlider`).
 - `act(scenario, action, probe, text?, value?, include_tree?)` — atomic act + settle + `TreeDelta` + `Verdict`.
-- `verify(scenario, baseline?, cross_validate?)` — run all layout/accessibility rules (`sibling-overlap`, `content-overlap`, `clipped-content`, `offscreen`, `tap-target`, `truncation`, `low-contrast`, `zero-size`).
+- `verify(scenario, baseline?, cross_validate?)` — run all layout/accessibility rules (`sibling-overlap`, `content-overlap`, `clipped-content`, `offscreen`, `truncation`, `low-contrast`, `tap-target`, `zero-size`, `misalignment`, `inconsistent-spacing`, `excessive-wrap`, `duplicate-probe-id`).
 - `sweep(scenario, variants?)` — verify across Dynamic Type, Light/Dark scheme, and locale matrices.
 - `baseline_diff(scenario)` — inspect structural drift against committed baselines (`baseline_accept` is intentionally CLI-only via `verdictui baseline <name> --update --accept`).
 - `visualize(scenario | pid | app | profile, pixels?, surface?)` — render an SVG wireframe from any semantic tree.
