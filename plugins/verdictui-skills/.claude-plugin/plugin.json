@@ -1,13 +1,19 @@
 {
   "name": "verdictui-skills",
+  "displayName": "VerdictUI Skills",
   "version": "2.1.0",
   "description": "Deterministic UI verification, 4-viewport Light/Dark matrix sweeps, iOS/visionOS Simulator checks, macOS Accessibility/Vision inspection, and headless web verification skills by Vohux Inc.",
+  "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "Vohux Inc.",
     "email": "info@vohux.com",
     "url": "https://vohux.com/verdictui"
   },
   "homepage": "https://vohux.com/verdictui",
+  "documentationUrl": "https://docs.vohux.com/verdictui",
+  "privacyPolicyUrl": "https://vohux.com/privacy",
+  "supportUrl": "https://vohux.com/verdictui",
+  "termsOfServiceUrl": "https://vohux.com/terms",
   "repository": "https://github.com/vohux-dev/verdictui-plugin",
   "license": "MIT",
   "keywords": [
