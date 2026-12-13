@@ -4,4 +4,4 @@ Standalone verification skill for [VerdictUI](https://vohux.com/verdictui) — d
 
 ## Full Desktop App & 36-Tool MCP Server
 
-Download the notarized macOS app (`VerdictUI-2.1.0.dmg`) or standalone `.mcpb` bundle at **https://vohux.com/verdictui** (`docs`: **https://docs.vohux.com/verdictui**).
+Download the notarized macOS app (`VerdictUI-2.1.0.dmg`) or standalone `.mcpb` bundle at [vohux.com/verdictui](https://vohux.com/verdictui) (docs: [docs.vohux.com/verdictui](https://docs.vohux.com/verdictui)).
