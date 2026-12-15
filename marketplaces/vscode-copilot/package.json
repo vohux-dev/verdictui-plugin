@@ -1,0 +1,40 @@
+{
+  "name": "verdictui",
+  "displayName": "VerdictUI — Deterministic UI Verification",
+  "description": "Deterministic UI verification for SwiftUI, AppKit, Simulators, macOS & web (36 MCP tools).",
+  "version": "2.2.0",
+  "publisher": "vohux",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vohux-dev/verdictui-plugin.git"
+  },
+  "homepage": "https://vohux.com/verdictui",
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Testing",
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:verdictui.check"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "verdictui.check",
+        "title": "VerdictUI: Run Project Checks"
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "vohux.verdictui",
+        "label": "VerdictUI (36 MCP Tools)"
+      }
+    ]
+  }
+}
