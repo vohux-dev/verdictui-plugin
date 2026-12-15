@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://downloads.vohux.com/verdictui/verdictui-2.2.0.mcpb",
+      "identifier": "https://github.com/vohux-dev/verdictui-plugin/releases/download/v2.2.0/verdictui-2.2.0.mcpb",
       "fileSha256": "f709b217cc9abe06912c19e1a193c164535c3b28c282636ac1ad0e49ae3e3b99",
       "transport": {
         "type": "stdio"
