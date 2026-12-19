@@ -9,9 +9,16 @@ the Apache License, Version 2.0 (SPDX-License-Identifier: Apache-2.0).
 The VerdictUI application, native command-line tool, native MCP server
 and all other app binaries remain proprietary commercial software of
 Vohux Inc., subject to https://vohux.com/terms. Downloading or invoking
-them from a licensed launcher does not change their terms. No license
-is granted here for any unlisted file, including artwork, documentation,
-rules, tests, generator code or extension implementations.
+them from a licensed launcher does not change their terms. All unlisted files remain proprietary, including artwork, documentation,
+rules, tests, generator code and extension implementations. No Apache
+license applies to them. All rights in those files are reserved.
+
+The existing terms for proprietary components continue to apply.
+Permitted use of proprietary plugin components is solely to connect
+coding agents and IDEs to a validly licensed or active 15-day trial
+installation of VerdictUI (https://vohux.com/verdictui). Redistribution
+or reverse engineering of the VerdictUI binaries is prohibited.
+These restrictions do not apply to the Apache-licensed files above.
 
 Apache License
  Version 2.0, January 2004

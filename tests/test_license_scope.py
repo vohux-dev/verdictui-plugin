@@ -47,6 +47,14 @@ def test_plugin_license_scope() -> None:
         path = ROOT / filename
         assert path in allowed
         assert json.loads(path.read_text())["license"] == "Apache-2.0"
+    for path in allowed:
+        if path.suffix != ".json":
+            continue
+        data = json.loads(path.read_text())
+        if "license" in data:
+            expected = "SEE LICENSE IN LICENSE" if path.parent.name == "vscode-copilot" else "Apache-2.0"
+            assert data["license"] == expected, path
+    # This nested license refers to the native MCP server invoked by the manifest.
     assert json.loads((ROOT / "mcp-manifest.json").read_text())["server"]["license"] == "Proprietary"
     assert ROOT / "marketplaces/vscode-copilot/extension.js" not in allowed
     assert ROOT / "scripts/gen-16-store-suite.py" not in allowed

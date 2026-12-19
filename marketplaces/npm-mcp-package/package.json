@@ -8,8 +8,7 @@
     "verdictui-mcp": "./scripts/cli.js"
   },
   "files": [
-    "scripts/",
-    "README.md"
+    "scripts/cli.js"
   ],
   "engines": {
     "node": ">=18.0.0"

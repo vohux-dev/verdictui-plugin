@@ -1,7 +1,7 @@
 {
   "name": "verdictui-skills",
   "displayName": "VerdictUI Skills",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Deterministic UI verification, 4-viewport Light/Dark matrix sweeps, iOS/visionOS Simulator checks, macOS Accessibility/Vision inspection, and headless web verification skills by Vohux Inc.",
   "icon": ".claude-plugin/icon.png",
   "author": {

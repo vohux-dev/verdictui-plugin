@@ -38,7 +38,10 @@ jobs:
               p = Path(rel)
               assert p.is_file(), f"missing {rel}"
               json.loads(p.read_text())
-          print("All 10 JSON manifests valid.")
+          catalog = json.loads(Path("marketplaces/anthropic-connectors/tools-annotated.json").read_text())
+          names = {tool["name"] for tool in catalog["tools"]}
+          assert len(names) == len(catalog["tools"]) == catalog["toolCount"] == 36
+          print("All 10 JSON manifests valid. Found 36 distinct tools.")
           PY
       - name: Install mcp-publisher & validate server.json
         run: |

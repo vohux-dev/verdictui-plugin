@@ -544,7 +544,7 @@ def main() -> int:
             "mcpName": MCP_NAME,
             "type": "module",
             "bin": {"verdictui-mcp": "./scripts/cli.js"},
-            "files": ["scripts/", "README.md"],
+            "files": ["scripts/cli.js"],
             "engines": {"node": ">=18.0.0"},
             "os": ["darwin", "linux"],
             "keywords": KEYWORDS,
@@ -732,7 +732,7 @@ def main() -> int:
             "1",
             "**Google Antigravity Agent Marketplace**",
             f"`plugin.json`, `mcp_config.json`, `verdictui-antigravity-{VERSION}.zip`",
-            f"Validated `--strict` (`0` errors/warnings); R2 & GitHub Release `v{VERSION}`",
+            "Generated locally. Validate the archive before submission.",
         ),
         (
             "2",
@@ -752,7 +752,7 @@ def main() -> int:
         (
             "4",
             "**Claude Desktop Extensions (`.mcpb`)**",
-            f"`verdictui-{VERSION}.mcpb` (`sha256: 29ee82c5...`)",
+            f"`verdictui-{VERSION}.mcpb` (`sha256: f709b217...`)",
             f"Live on Cloudflare R2 (`{MCPB_URL}`) & GitHub Release `v{VERSION}`",
         ),
         (
@@ -768,13 +768,13 @@ def main() -> int:
             "6",
             "**Cursor Marketplace & Cursor Directory**",
             ("`.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`, `rules/verdictui-verify.mdc`"),
-            "Ready; submit repo at `https://cursor.com/marketplace/publish`",
+            "Check the existing submission before publishing to avoid duplicates.",
         ),
         (
             "7",
             "**OpenAI ChatGPT & Codex Directory**",
             (f"`marketplaces/openai-codex/`, `verdictui-openai-codex-{VERSION}.zip`, `codex/config.toml`"),
-            f"Live on R2 & GitHub Release `v{VERSION}`; upload ZIP in OpenAI Developer Portal",
+            "Generated locally for the OpenAI Developer Portal.",
         ),
         (
             "8",
