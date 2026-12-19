@@ -15,7 +15,7 @@
   "supportUrl": "https://vohux.com/verdictui",
   "termsOfServiceUrl": "https://vohux.com/terms",
   "repository": "https://github.com/vohux-dev/verdictui-plugin",
-  "license": "Proprietary",
+  "license": "Apache-2.0",
   "keywords": [
     "verdictui",
     "swiftui",

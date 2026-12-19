@@ -1,6 +1,6 @@
 ---
 name: verdictui-verify
-description: Verify, inspect, and drive SwiftUI, AppKit, live macOS apps, iOS/visionOS simulators, and web pages deterministically with VerdictUI's 35 MCP tools and CLI — replacing screenshot-wait-click loops with settled semantic trees and atomic act-and-observe verdicts.
+description: Verify, inspect, and drive SwiftUI, AppKit, live macOS apps, iOS/visionOS simulators, and web pages deterministically with VerdictUI's 36 MCP tools and CLI — replacing screenshot-wait-click loops with settled semantic trees and atomic act-and-observe verdicts.
 ---
 
 # VerdictUI — Agent Verification Skill
@@ -13,7 +13,7 @@ Use VerdictUI whenever building, auditing, debugging, or testing **SwiftUI**, **
 - Run project-declared UI gates: `verdictui check` (reads `.verdictui/checks.json`).
 - Discover uncovered SwiftUI/AppKit views: `verdictui discover Sources --uncovered --summary`.
 
-## Choosing the Right Surface (35 MCP Tools)
+## Choosing the Right Surface (36 MCP Tools)
 
 ### 1. In-Process SwiftUI Scenarios (`VerdictUIProbe`)
 Fastest loop (~40–50 ms, windowless, deterministic virtual-clock settle):
@@ -57,3 +57,4 @@ Fastest loop (~40–50 ms, windowless, deterministic virtual-clock settle):
 
 ### 6. Project Checks & 4-Viewport Light/Dark Matrix
 - `check_project(root?, filter?, matrix?, matrix_preset?, format?)` — run `.verdictui/checks.json` across SwiftUI, AppKit, Live, Simulator, and Web URLs with optional 4-viewport Light/Dark matrix and `json`/`sarif`/`markdown` output.
+- `flow_run(spec_path?, spec_json?, name?)` — run a multi-step flow and verify the results.

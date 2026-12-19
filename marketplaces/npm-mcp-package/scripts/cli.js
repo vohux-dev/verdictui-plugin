@@ -2,7 +2,7 @@
 // Universal MCP stdio launcher for VerdictUI (@vohux/verdictui-mcp).
 // 1. On macOS with `verdictui` installed: spawns the signed native `verdictui mcp` binary directly.
 // 2. On Linux cloud marketplace scanners (or before activating VerdictUI on macOS): serves MCP
-//    `initialize`, `ping`, and `tools/list` with all 30 tool schemas & MCP 2025/2026 annotations,
+//    `initialize`, `ping`, and `tools/list` with all 36 tool schemas & MCP 2025/2026 annotations,
 //    and returns an actionable setup message on `tools/call`.
 
 import { spawn, spawnSync } from "node:child_process";
@@ -12,7 +12,7 @@ import { join } from "node:path";
 
 const DISPLAY_NAME = "VerdictUI";
 const SLUG = "verdictui";
-const VERSION = "2.1.0";
+const VERSION = "2.2.0";
 const READ_ONLY =
   process.argv.includes("--read-only") ||
   process.env.MCP_READ_ONLY === "1" ||
@@ -122,6 +122,10 @@ if (macBinary) {
         "scenario": {
           "description": "Scenario name, as returned by list_scenarios.",
           "type": "string"
+        },
+        "suggest_patch": {
+          "description": "When true, include concrete SwiftUI and Web/CSS patchSuggestions alongside the verdict for every cited finding.",
+          "type": "boolean"
         }
       },
       "required": [
@@ -449,6 +453,10 @@ if (macBinary) {
           "description": "Surface holding navigate (default: surface), e.g. toolbar:0.",
           "type": "string"
         },
+        "ocr": {
+          "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+          "type": "boolean"
+        },
         "output_path": {
           "description": "Optional absolute file path where captured PNG should be written.",
           "type": "string"
@@ -545,6 +553,10 @@ if (macBinary) {
           "description": "Cap on findings returned in full; the rest are counted by rule.",
           "type": "integer"
         },
+        "ocr": {
+          "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+          "type": "boolean"
+        },
         "output_path": {
           "description": "Optional absolute file path where captured PNG should be written.",
           "type": "string"
@@ -635,6 +647,10 @@ if (macBinary) {
           "description": "Cap on findings returned in full; the rest are counted by rule.",
           "type": "integer"
         },
+        "ocr": {
+          "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+          "type": "boolean"
+        },
         "output_path": {
           "description": "Optional absolute file path where captured PNG should be written.",
           "type": "string"
@@ -724,6 +740,10 @@ if (macBinary) {
         "max_findings": {
           "description": "Cap on findings returned in full; the rest are counted by rule.",
           "type": "integer"
+        },
+        "ocr": {
+          "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+          "type": "boolean"
         },
         "output_path": {
           "description": "Optional absolute file path where captured PNG should be written.",
@@ -818,6 +838,10 @@ if (macBinary) {
           "description": "Cap on findings returned in full; the rest are counted by rule.",
           "type": "integer"
         },
+        "ocr": {
+          "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+          "type": "boolean"
+        },
         "output_path": {
           "description": "Optional absolute file path where captured PNG should be written.",
           "type": "string"
@@ -908,6 +932,10 @@ if (macBinary) {
           "description": "Cap on findings returned in full; the rest are counted by rule.",
           "type": "integer"
         },
+        "ocr": {
+          "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+          "type": "boolean"
+        },
         "output_path": {
           "description": "Optional absolute file path where captured PNG should be written.",
           "type": "string"
@@ -997,6 +1025,10 @@ if (macBinary) {
         "max_findings": {
           "description": "Cap on findings returned in full; the rest are counted by rule.",
           "type": "integer"
+        },
+        "ocr": {
+          "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+          "type": "boolean"
         },
         "output_path": {
           "description": "Optional absolute file path where captured PNG should be written.",
@@ -1089,6 +1121,10 @@ if (macBinary) {
         "max_findings": {
           "description": "Cap on findings returned in full; the rest are counted by rule.",
           "type": "integer"
+        },
+        "ocr": {
+          "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+          "type": "boolean"
         },
         "output_path": {
           "description": "Optional absolute file path where captured PNG should be written.",
@@ -2206,7 +2242,7 @@ if (macBinary) {
   {
     "name": "simulator_act",
     "title": "Simulator Act",
-    "description": "Perform a simulator action (tap, swipe, scroll, appearance, content_size), observe the resulting semantic TreeDiff, and judge the post-action state.",
+    "description": "Perform a simulator action (tap, swipe, scroll, appearance, content_size, open_url), observe the resulting semantic TreeDiff, and judge the post-action state.",
     "inputSchema": {
       "properties": {
         "action": {
@@ -2286,7 +2322,7 @@ if (macBinary) {
           "type": "boolean"
         },
         "matrix_preset": {
-          "description": "Matrix preset when matrix is true: 'four-viewport' (default), 'appearance', or 'full'.",
+          "description": "Matrix preset when matrix is true: 'four-viewport' (default), 'appearance', 'full', or 'reduced-motion'.",
           "type": "string"
         },
         "root": {
@@ -2304,13 +2340,59 @@ if (macBinary) {
       "idempotentHint": true,
       "openWorldHint": false
     }
+  },
+  {
+    "name": "flow_run",
+    "title": "Flow Run",
+    "description": "Execute and replay a multi-step semantic UI journey (`open -> act -> verify -> diff`) from `spec_path`, inline `spec_json`, or `name` + `scenario`/`url` + `actions` (`open:<target>`, `<verb>:<node>[=<text>]`, `verify`, `diff`).",
+    "inputSchema": {
+      "properties": {
+        "actions": {
+          "description": "Comma-separated or JSON array of recorded steps (`<verb>:<node>[=<text>]`, `verify`, `diff`).",
+          "type": "string"
+        },
+        "expect_text": {
+          "description": "Expected text assertion for the trailing verify step.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Flow name when building a flow inline from `scenario`/`url` and `actions`.",
+          "type": "string"
+        },
+        "scenario": {
+          "description": "SwiftUI scenario name for inline flow execution.",
+          "type": "string"
+        },
+        "spec_json": {
+          "description": "Inline JSON string of a `FlowSpec`.",
+          "type": "string"
+        },
+        "spec_path": {
+          "description": "Path to a declarative `verdictui flow` JSON spec file.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Web URL for inline flow execution.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "annotations": {
+      "title": "Flow Run",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
   }
 ];
   const SUPPORTED = new Set(["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"]);
   const INSTALL_MSG =
     "VerdictUI (macOS 13+ Universal Binary) is required to verify SwiftUI, " +
     "AppKit, live macOS, and web targets. Download the signed notarized " +
-    "archive and start your 15-day trial at https://vohux.com/verdictui (https://downloads.vohux.com/verdictui/verdictui-2.1.0-macos-universal.zip).";
+    "archive and start your 15-day trial at https://vohux.com/verdictui (https://downloads.vohux.com/verdictui/verdictui-2.2.0-macos-universal.zip).";
 
   function handleRpc(raw) {
     let msg;

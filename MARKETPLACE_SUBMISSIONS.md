@@ -22,7 +22,7 @@ All 16 store manifests, cloud-scanner launchers, and archives in this repository
 | 7 | **OpenAI ChatGPT & Codex Directory** | `marketplaces/openai-codex/`, `verdictui-openai-codex-2.1.0.zip`, `codex/config.toml` | Live on R2 & GitHub Release `v2.1.0`; upload ZIP in OpenAI Developer Portal |
 | 8 | **Google Gemini CLI Extensions Gallery** | `gemini-extension.json`, `rules/GEMINI.md` + `gemini-cli-extension` topic | **LIVE** (`gemini extensions install https://github.com/vohux-dev/verdictui-plugin`) |
 | 9 | **VS Code MCP Gallery & GitHub Copilot** | `.vscode/mcp.json`, `marketplaces/vscode-copilot/deep-links.json` | **LIVE** via Official MCP Registry (`vscode:mcp/by-name/com.vohux/verdictui`) |
-| 10 | **Glama MCP Directory** | `glama.json` + cloud-scanner 35-tool Node entrypoint | Synced from Official MCP Registry / claim at `https://glama.ai/mcp/servers` |
+| 10 | **Glama MCP Directory** | `glama.json` + cloud-scanner 36-tool Node entrypoint | Synced from Official MCP Registry / claim at `https://glama.ai/mcp/servers` |
 | 11 | **Smithery / Arcade Registry** | `smithery.yaml` | Manifest committed for Smithery / Arcade crawler |
 | 12 | **Cline Marketplace & Roo Code** | `mcp-manifest.json`, `llms-install.md`, `.clinerules` | **Submitted** (`cline/mcp-marketplace#4475`) + Official MCP Registry |
 | 13 | **Windsurf & Continue.dev Hub** | `mcp-manifest.json`, `marketplaces/cline-continue-windsurf/continue.yaml` | Ready for `hub.continue.dev` & Windsurf MCP |
