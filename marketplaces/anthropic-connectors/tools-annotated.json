@@ -1,7 +1,7 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "mcpName": "com.vohux/verdictui",
-  "toolCount": 35,
+  "toolCount": 36,
   "tools": [
     {
       "name": "list_scenarios",
@@ -65,6 +65,10 @@
           "scenario": {
             "description": "Scenario name, as returned by list_scenarios.",
             "type": "string"
+          },
+          "suggest_patch": {
+            "description": "When true, include concrete SwiftUI and Web/CSS patchSuggestions alongside the verdict for every cited finding.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -392,6 +396,10 @@
             "description": "Surface holding navigate (default: surface), e.g. toolbar:0.",
             "type": "string"
           },
+          "ocr": {
+            "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+            "type": "boolean"
+          },
           "output_path": {
             "description": "Optional absolute file path where captured PNG should be written.",
             "type": "string"
@@ -488,6 +496,10 @@
             "description": "Cap on findings returned in full; the rest are counted by rule.",
             "type": "integer"
           },
+          "ocr": {
+            "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+            "type": "boolean"
+          },
           "output_path": {
             "description": "Optional absolute file path where captured PNG should be written.",
             "type": "string"
@@ -578,6 +590,10 @@
             "description": "Cap on findings returned in full; the rest are counted by rule.",
             "type": "integer"
           },
+          "ocr": {
+            "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+            "type": "boolean"
+          },
           "output_path": {
             "description": "Optional absolute file path where captured PNG should be written.",
             "type": "string"
@@ -667,6 +683,10 @@
           "max_findings": {
             "description": "Cap on findings returned in full; the rest are counted by rule.",
             "type": "integer"
+          },
+          "ocr": {
+            "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+            "type": "boolean"
           },
           "output_path": {
             "description": "Optional absolute file path where captured PNG should be written.",
@@ -761,6 +781,10 @@
             "description": "Cap on findings returned in full; the rest are counted by rule.",
             "type": "integer"
           },
+          "ocr": {
+            "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+            "type": "boolean"
+          },
           "output_path": {
             "description": "Optional absolute file path where captured PNG should be written.",
             "type": "string"
@@ -851,6 +875,10 @@
             "description": "Cap on findings returned in full; the rest are counted by rule.",
             "type": "integer"
           },
+          "ocr": {
+            "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+            "type": "boolean"
+          },
           "output_path": {
             "description": "Optional absolute file path where captured PNG should be written.",
             "type": "string"
@@ -940,6 +968,10 @@
           "max_findings": {
             "description": "Cap on findings returned in full; the rest are counted by rule.",
             "type": "integer"
+          },
+          "ocr": {
+            "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+            "type": "boolean"
           },
           "output_path": {
             "description": "Optional absolute file path where captured PNG should be written.",
@@ -1032,6 +1064,10 @@
           "max_findings": {
             "description": "Cap on findings returned in full; the rest are counted by rule.",
             "type": "integer"
+          },
+          "ocr": {
+            "description": "For live_capture: run Apple Vision OCR on the captured window and include ocrText/ocrLines.",
+            "type": "boolean"
           },
           "output_path": {
             "description": "Optional absolute file path where captured PNG should be written.",
@@ -2149,7 +2185,7 @@
     {
       "name": "simulator_act",
       "title": "Simulator Act",
-      "description": "Perform a simulator action (tap, swipe, scroll, appearance, content_size), observe the resulting semantic TreeDiff, and judge the post-action state.",
+      "description": "Perform a simulator action (tap, swipe, scroll, appearance, content_size, open_url), observe the resulting semantic TreeDiff, and judge the post-action state.",
       "inputSchema": {
         "properties": {
           "action": {
@@ -2229,7 +2265,7 @@
             "type": "boolean"
           },
           "matrix_preset": {
-            "description": "Matrix preset when matrix is true: 'four-viewport' (default), 'appearance', or 'full'.",
+            "description": "Matrix preset when matrix is true: 'four-viewport' (default), 'appearance', 'full', or 'reduced-motion'.",
             "type": "string"
           },
           "root": {
@@ -2246,6 +2282,52 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "openWorldHint": false
+      }
+    },
+    {
+      "name": "flow_run",
+      "title": "Flow Run",
+      "description": "Execute and replay a multi-step semantic UI journey (`open -> act -> verify -> diff`) from `spec_path`, inline `spec_json`, or `name` + `scenario`/`url` + `actions` (`open:<target>`, `<verb>:<node>[=<text>]`, `verify`, `diff`).",
+      "inputSchema": {
+        "properties": {
+          "actions": {
+            "description": "Comma-separated or JSON array of recorded steps (`<verb>:<node>[=<text>]`, `verify`, `diff`).",
+            "type": "string"
+          },
+          "expect_text": {
+            "description": "Expected text assertion for the trailing verify step.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Flow name when building a flow inline from `scenario`/`url` and `actions`.",
+            "type": "string"
+          },
+          "scenario": {
+            "description": "SwiftUI scenario name for inline flow execution.",
+            "type": "string"
+          },
+          "spec_json": {
+            "description": "Inline JSON string of a `FlowSpec`.",
+            "type": "string"
+          },
+          "spec_path": {
+            "description": "Path to a declarative `verdictui flow` JSON spec file.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Web URL for inline flow execution.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Flow Run",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
       }
     }
   ]

@@ -2,12 +2,11 @@
 """Deterministic Universal 16-Store AI App Marketplace Suite generator for VerdictUI.
 
 Generates all 16 AI app store & agent marketplace manifests, cloud-scanner-compatible
-`@vohux/verdictui-mcp` Node stdio launcher (with full 30-tool MCP 2025/2026 annotations),
+`@vohux/verdictui-mcp` Node stdio launcher (with full 36-tool MCP 2025/2026 annotations),
 and standalone `.zip` submission archives while preserving `0` errors and `0` warnings under:
   - `claude plugin validate --profile directory --strict` (zero `bin/` directories)
   - `agy plugin validate --strict` (clean root manifest layout)
-  - `ADR 2026-027` commercial licensing posture (Proprietary, 15-day free trial via Polar.sh,
-    direct R2 notarized universal download — never MIT / open-source / Homebrew tap).
+  - Proprietary native app and server. Only the plugin files listed in LICENSE use Apache-2.0.
 """
 
 from __future__ import annotations
@@ -25,8 +24,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 DIST_DIR = Path(os.environ.get("VERDICTUI_DIST_DIR") or str(Path(tempfile.gettempdir()) / "verdictui-16-store-dist"))
 
-VERSION = "2.1.0"
-SERVER_VERSION = "2.1.0"
+VERSION = "2.2.0"
+SERVER_VERSION = "2.2.0"
 SLUG = "verdictui"
 DISPLAY_NAME = "VerdictUI"
 VENDOR_SLUG = "vohux"
@@ -37,8 +36,8 @@ MCP_NAME = "com.vohux/verdictui"
 NPM_PKG = "@vohux/verdictui-mcp"
 REPO_URL = f"https://github.com/{VENDOR_GITHUB}/verdictui-plugin"
 HOMEPAGE_URL = "https://vohux.com/verdictui"
-DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-2.1.0-macos-universal.zip"
-MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-2.1.0.mcpb"
+DOWNLOAD_URL = "https://downloads.vohux.com/verdictui/verdictui-2.2.0-macos-universal.zip"
+MCPB_URL = "https://downloads.vohux.com/verdictui/verdictui-2.2.0.mcpb"
 SUPPORT_EMAIL = "support@vohux.com"
 DESCRIPTION = (
     "Deterministic UI verification, layout linting, and atomic act-and-observe for "
@@ -82,6 +81,7 @@ READ_ONLY_TOOLS = {
     "check_project",
 }
 OPEN_WORLD_TOOLS = {
+    "flow_run",
     "web_open",
     "web_render",
     "web_verify",
@@ -104,8 +104,8 @@ def _title_for(tool_name: str) -> str:
 def load_annotated_tools(raw_tools_json: Path) -> list[dict[str, Any]]:
     payload = json.loads(raw_tools_json.read_text(encoding="utf-8"))
     raw_tools = payload["tools"] if "tools" in payload else payload["result"]["tools"]
-    if len(raw_tools) != 35:
-        raise RuntimeError(f"Expected 35 tools from verdictui mcp, got {len(raw_tools)}")
+    if len(raw_tools) != 36 or len({tool["name"] for tool in raw_tools}) != 36:
+        raise RuntimeError(f"Expected 36 distinct tools from verdictui mcp, got {len(raw_tools)}")
     out: list[dict[str, Any]] = []
     for tool in raw_tools:
         name = str(tool["name"])
@@ -154,7 +154,7 @@ def _node_launcher_js(annotated_tools: list[dict[str, Any]]) -> str:
 // Universal MCP stdio launcher for VerdictUI ({NPM_PKG}).
 // 1. On macOS with `verdictui` installed: spawns the signed native `verdictui mcp` binary directly.
 // 2. On Linux cloud marketplace scanners (or before activating VerdictUI on macOS): serves MCP
-//    `initialize`, `ping`, and `tools/list` with all 30 tool schemas & MCP 2025/2026 annotations,
+//    `initialize`, `ping`, and `tools/list` with all 36 tool schemas & MCP 2025/2026 annotations,
 //    and returns an actionable setup message on `tools/call`.
 
 import {{ spawn, spawnSync }} from "node:child_process";
@@ -329,11 +329,8 @@ if (macBinary) {{
 
 
 def main() -> int:
-    default_tmp = Path(tempfile.gettempdir()) / "vui-30-tools.json"
     committed_tools = ROOT / "marketplaces" / "anthropic-connectors" / "tools-annotated.json"
-    tools_path = Path(
-        os.environ.get("VERDICTUI_TOOLS_JSON") or (str(default_tmp) if default_tmp.is_file() else str(committed_tools))
-    )
+    tools_path = Path(os.environ.get("VERDICTUI_TOOLS_JSON") or committed_tools)
     tools = load_annotated_tools(tools_path)
     rule_text = (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
     skill_text = (ROOT / "skills" / "verdictui-verify" / "SKILL.md").read_text(encoding="utf-8")
@@ -472,7 +469,7 @@ def main() -> int:
         "# VerdictUI MCP Installation Guide for AI Agents (`llms-install.md`)\n\n"
         "VerdictUI is a native macOS 13+ Universal Binary (`verdictui`) providing "
         "deterministic UI verification across SwiftUI, AppKit, live macOS "
-        "Accessibility/Vision, iOS/visionOS Simulators, and Chrome web sessions via 35 stdio MCP tools.\n\n"
+        "Accessibility/Vision, iOS/visionOS Simulators, and Chrome web sessions via 36 stdio MCP tools.\n\n"
         "## Step 1: Ensure `verdictui` Is Installed on macOS\n"
         f"Download the Apple-notarized Universal archive (`arm64` + `x86_64`): {DOWNLOAD_URL}\n"
         f"Start a 15-day free trial or subscribe at `{HOMEPAGE_URL}` "
@@ -547,12 +544,12 @@ def main() -> int:
             "mcpName": MCP_NAME,
             "type": "module",
             "bin": {"verdictui-mcp": "./scripts/cli.js"},
-            "files": ["scripts/", "README.md"],
+            "files": ["scripts/cli.js"],
             "engines": {"node": ">=18.0.0"},
             "os": ["darwin", "linux"],
             "keywords": KEYWORDS,
             "author": AUTHOR_OBJ,
-            "license": "SEE LICENSE IN https://vohux.com/terms",
+            "license": "Apache-2.0",
             "homepage": HOMEPAGE_URL,
             "repository": {"type": "git", "url": f"git+{REPO_URL}.git"},
         },
@@ -573,7 +570,8 @@ def main() -> int:
             "os": ["darwin", "linux"],
             "keywords": KEYWORDS,
             "author": AUTHOR_OBJ,
-            "license": "SEE LICENSE IN LICENSE",
+            "license": "Apache-2.0",
+            "files": ["scripts/verdictui-mcp-node.mjs"],
             "homepage": HOMEPAGE_URL,
             "repository": {"type": "git", "url": f"git+{REPO_URL}.git"},
         },
@@ -659,7 +657,7 @@ def main() -> int:
             "icon": "icon.png",
             "author": VENDOR_SLUG,
             "categories": ["Developer Tools", "Productivity"],
-            "license": "Proprietary",
+            "license": "Apache-2.0",
             "platforms": ["macOS"],
             "mcp": {"command": "verdictui", "args": ["mcp"]},
             "commands": [],
@@ -734,7 +732,7 @@ def main() -> int:
             "1",
             "**Google Antigravity Agent Marketplace**",
             f"`plugin.json`, `mcp_config.json`, `verdictui-antigravity-{VERSION}.zip`",
-            f"Validated `--strict` (`0` errors/warnings); R2 & GitHub Release `v{VERSION}`",
+            "Generated locally. Validate the archive before submission.",
         ),
         (
             "2",
@@ -754,7 +752,7 @@ def main() -> int:
         (
             "4",
             "**Claude Desktop Extensions (`.mcpb`)**",
-            f"`verdictui-{VERSION}.mcpb` (`sha256: 29ee82c5...`)",
+            f"`verdictui-{VERSION}.mcpb` (`sha256: f709b217...`)",
             f"Live on Cloudflare R2 (`{MCPB_URL}`) & GitHub Release `v{VERSION}`",
         ),
         (
@@ -770,13 +768,13 @@ def main() -> int:
             "6",
             "**Cursor Marketplace & Cursor Directory**",
             ("`.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`, `rules/verdictui-verify.mdc`"),
-            "Ready; submit repo at `https://cursor.com/marketplace/publish`",
+            "Check the existing submission before publishing to avoid duplicates.",
         ),
         (
             "7",
             "**OpenAI ChatGPT & Codex Directory**",
             (f"`marketplaces/openai-codex/`, `verdictui-openai-codex-{VERSION}.zip`, `codex/config.toml`"),
-            f"Live on R2 & GitHub Release `v{VERSION}`; upload ZIP in OpenAI Developer Portal",
+            "Generated locally for the OpenAI Developer Portal.",
         ),
         (
             "8",
@@ -793,7 +791,7 @@ def main() -> int:
         (
             "10",
             "**Glama MCP Directory**",
-            "`glama.json` + cloud-scanner 35-tool Node entrypoint",
+            "`glama.json` + cloud-scanner 36-tool Node entrypoint",
             "Synced from Official MCP Registry / claim at `https://glama.ai/mcp/servers`",
         ),
         (

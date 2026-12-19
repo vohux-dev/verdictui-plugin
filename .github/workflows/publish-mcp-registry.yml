@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Validate JSON manifests & 30-tool parity
+      - name: Validate JSON manifests & 36-tool parity
         run: |
           python3 - <<'PY'
           import json
@@ -38,7 +38,10 @@ jobs:
               p = Path(rel)
               assert p.is_file(), f"missing {rel}"
               json.loads(p.read_text())
-          print("All 10 JSON manifests valid.")
+          catalog = json.loads(Path("marketplaces/anthropic-connectors/tools-annotated.json").read_text())
+          names = {tool["name"] for tool in catalog["tools"]}
+          assert len(names) == len(catalog["tools"]) == catalog["toolCount"] == 36
+          print("All 10 JSON manifests valid. Found 36 distinct tools.")
           PY
       - name: Install mcp-publisher & validate server.json
         run: |

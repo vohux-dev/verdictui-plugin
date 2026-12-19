@@ -1,4 +1,4 @@
-# VerdictUI — Universal UI Verification Plugin (35 MCP Tools)
+# VerdictUI — Universal UI Verification Plugin (36 MCP Tools)
 
 <p align="center">
   <img src="assets/icon-400.png" width="128" height="128" alt="VerdictUI Icon" />
@@ -137,7 +137,7 @@ Or pass `VERDICTUI_LICENSE_KEY` in your MCP environment / CI secrets.
 
 ## Tools
 
-VerdictUI serves **30 deterministic MCP tools** across four verification surfaces:
+VerdictUI serves **36 deterministic MCP tools** in six groups.
 
 ### 1. In-Process SwiftUI Scenarios (`VerdictUIProbe`)
 - `list_scenarios` — List registered SwiftUI scenarios in the current project or runner.
@@ -177,14 +177,24 @@ VerdictUI serves **30 deterministic MCP tools** across four verification surface
 - `web_handoff` — Hand off CAPTCHA, Turnstile, Passkey/WebAuthn, or SSO gates to a visible window (or loopback CDP port) and resume headless operation once met.
 - `web_close` — Close an owned browser session and release its profile lock.
 
+### 5. Simulator Verification
+- `simulator_list` — List booted simulator devices.
+- `simulator_render` — Capture a simulator screen and build a semantic tree using OCR.
+- `simulator_verify` — Check layout, visible text and contrast on a simulator screen.
+- `simulator_act` — Perform an action on the simulator and inspect the resulting changes.
+
+### 6. Project Checks and Flows
+- `check_project` — Run the checks declared in `.verdictui/checks.json` with optional filters and matrices.
+- `flow_run` — Replay a multi-step UI journey from a file, inline JSON or a named flow.
+
 ---
 
 ## Glama MCP Server Listing
 
-Browse VerdictUI's 30 tools, inspect schemas, check its quality score, or test the server online via [MCP Inspector](https://glama.ai/mcp/inspector) on our **[Glama MCP Server Listing](https://glama.ai/mcp/servers/vohux-dev/verdictui-plugin)**.
+Browse VerdictUI's 36 tools, inspect schemas, check its quality score, or test the server online via [MCP Inspector](https://glama.ai/mcp/inspector) on our **[Glama MCP Server Listing](https://glama.ai/mcp/servers/vohux-dev/verdictui-plugin)**.
 
 ---
 
 ## License
 
-Copyright (c) 2026 Vohux Inc. All rights reserved. See [LICENSE](LICENSE).
+Vohux Inc. licenses only the plugin manifests, skills and launcher scripts listed in [LICENSE](LICENSE) under Apache-2.0. The VerdictUI app, native CLI and native MCP server remain [proprietary](https://vohux.com/terms). All other files retain their existing terms.
