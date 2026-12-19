@@ -81,6 +81,7 @@ READ_ONLY_TOOLS = {
     "check_project",
 }
 OPEN_WORLD_TOOLS = {
+    "flow_run",
     "web_open",
     "web_render",
     "web_verify",

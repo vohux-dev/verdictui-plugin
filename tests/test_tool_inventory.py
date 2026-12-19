@@ -13,6 +13,8 @@ def test_shipping_tools_in_readme_cursor_and_scanners() -> None:
     catalog = json.loads((ROOT / "marketplaces/anthropic-connectors/tools-annotated.json").read_text())
     names = {tool["name"] for tool in catalog["tools"]}
     assert len(names) == catalog["toolCount"] == len(catalog["tools"]) == 36
+    flow = next(tool for tool in catalog["tools"] if tool["name"] == "flow_run")
+    assert flow["annotations"]["openWorldHint"] is True
     readme = (ROOT / "README.md").read_text()
     section = readme.split("## Tools\n", 1)[1].split("\n---", 1)[0]
     documented = re.findall(r"^- `(\w+)`", section, re.MULTILINE)

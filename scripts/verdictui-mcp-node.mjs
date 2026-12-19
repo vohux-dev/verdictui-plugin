@@ -2384,7 +2384,7 @@ if (macBinary) {
       "readOnlyHint": false,
       "destructiveHint": false,
       "idempotentHint": false,
-      "openWorldHint": false
+      "openWorldHint": true
     }
   }
 ];
